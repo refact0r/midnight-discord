@@ -2,7 +2,7 @@
 	"name": "systemtheme",
 	"version": "1.0.0",
 	"scripts": {
-		"build": "node scripts/build.js",
+		"build": "node scripts/build-standalone.js",
 		"dev": "node scripts/dev.js",
 		"serve": "node scripts/serve.js",
 		"screenshot": "node scripts/screenshot-flavors.js",

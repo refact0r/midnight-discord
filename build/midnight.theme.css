@@ -1,0 +1,2616 @@
+/**
+ * @name midnight
+ * @description a dark, customizable discord theme.
+ * @author refact0r
+ * @version 2.1.1
+ * @invite nz87hXyvcy
+ * @website https://github.com/refact0r/midnight-discord
+ * @source https://github.com/refact0r/midnight-discord/blob/master/themes/midnight.theme.css
+ * @authorId 508863359777505290
+ * @authorLink https://www.refact0r.dev
+ * @donate https://ko-fi.com/refact0r
+*/
+
+/* import theme modules */
+/* main.css */
+/* latin-ext */
+@font-face {
+  font-family: 'Figtree';
+  font-style: italic;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/figtree/v9/_Xmu-HUzqDCFdgfMm4GNAa5o_ik.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Figtree';
+  font-style: italic;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/figtree/v9/_Xmu-HUzqDCFdgfMm4GND65o.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/figtree/v9/_Xms-HUzqDCFdgfMm4q9DbZs.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/figtree/v9/_Xms-HUzqDCFdgfMm4S9DQ.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+    container-name: root;
+
+    --custom-guild-list-padding: 12px;
+    --panel-backdrop-filter: none;
+}
+
+body {
+    container-name: body;
+
+    /* font, change to '' for default discord font */
+    --font: 'figtree';
+    --code-font: '';
+
+    /* sizes */
+    --gap: 12px; /* spacing between panels */
+    --divider-thickness: 4px; /* thickness of unread messages divider and highlighted message borders */
+    --border-thickness: 1px; /* thickness of borders around main panels. DOES NOT AFFECT OTHER BORDERS */
+    --custom-guild-list-width: calc(var(--guildbar-avatar-size) + var(--custom-guild-list-padding) * 2 + var(--border-thickness) * 2);
+
+    --border-hover-transition: 0.2s ease;
+    --elevation-low: none;
+    --elevation-medium: none;
+    --elevation-high: none;
+}
+
+/* panel separation */
+.container_rhYbEd > .toolbar_rhYbEd /* server boosts titlebar */,
+.container_rhYbEd > .contentContainer_rhYbEd /* server boosts tab */,
+.guilds_pog62O /* server list */,
+.sidebarList_pog62O /* channel list (includes dm list) */,
+.panels_pog62O /* user panel */,
+.chat_z_gUBg > .subtitleContainer_z_gUBg /* chat titlebar */,
+.chatContent_z_gUBg /* chat */,
+.container_86es0b /* member list */,
+.content_z_gUBg > .membersWrap_86es0b /* forum post member list */,
+.container_zrUwGA > .container_ybUK7Z /* friends titlebar */,
+.container_nMe-a6 > .container_ybUK7Z /* message requests titlebar */,
+.homeWrapper_8iSxT3 > .container_ybUK7Z /* nitro page titlebar */,
+.container_FrbQJp > .container_ybUK7Z /* vc chat titlebar */,
+.container_UU236g > .container_ybUK7Z /* new thread panel */,
+.peopleColumn_zrUwGA /* online friends */,
+.nowPlayingColumn_zrUwGA /* active now */,
+.mainPageScroller_IRnLy8 /* nitro page */,
+.headerBar_tSk_LE /* quests page titlebar */,
+.scroller_jkJlMe /* quests page */,
+.container_nMe-a6 > .content_z_gUBg /* message requests */,
+.shop_Mqg79R /* shop */,
+.content_z_gUBg > aside > .outer_P1YEjQ /* dm user panel */,
+.searchResultsWrap_QHVbp3 /* search results */,
+.container_BkGrJJ /* forum */,
+.chat_UU236g /* new thread panel */,
+.container_I4BhVZ /* server discovery */,
+.callContainer_hbKzX7 /* vc container */,
+.wrapper_hbKzX7.sidebarOpen_hbKzX7 .callContainer_hbKzX7 /* vc container when chat open */,
+.callContainer_DwQMm_ /* stage */,
+.chat_z_gUBg > .header_zjGJlN /* server members header */,
+.chat_z_gUBg > .scrollerBase_tqapBM /* server members page */,
+.chat_z_gUBg > .header_xTP3zy  /* server channels and roles header */,
+.chat_z_gUBg > .container_xTP3zy /* server channels and roles page */,
+.container_dvN-MP /* popout modals */ {
+    background-color: var(--background-base-lower);
+    border-radius: var(--radius-lg);
+    border: var(--border-thickness) solid var(--border-subtle);
+    backdrop-filter: var(--panel-backdrop-filter);
+    box-sizing: border-box;
+    transition: border-color var(--border-hover-transition);
+
+    &:hover {
+        border-color: var(--border-hover);
+    }
+}
+
+.panels_pog62O /* user panel */ {
+    bottom: 0;
+    left: 0;
+    width: 100%;
+}
+
+.sidebar_pog62O /* server list + channel list + user panel group */,
+.popout_9Aa-7R .content_9Aa-7R /* VC popout spacing */ {
+    margin: 0 var(--gap) var(--gap) var(--gap);
+}
+
+.guilds_pog62O /* server list */ {
+    margin-bottom: calc(var(--custom-app-panels-height, 0) + var(--gap));
+    margin-right: var(--gap);
+}
+.guilds_pog62O + div:not(.sidebarList_pog62O) /* betterfolders */ {
+    width: 100% !important;
+}
+.scroller_5dqHTG /* server list inner scroller */ {
+    padding-top: var(--custom-guild-list-padding) !important;
+    padding-bottom: var(--custom-guild-list-padding);
+}
+/* full scroller width (overlapping the scrollbar gutter) so items stay centered, like discord does */
+.folderGroup_RTMSuZ,
+.listItem_rwEpIL {
+    width: calc(var(--guildbar-avatar-size) + var(--custom-guild-list-padding) * 2);
+}
+
+.sidebarList_pog62O /* channel list */ {
+    margin-bottom: calc(var(--custom-app-panels-height, 0) + var(--gap));
+    border-top: var(--border-thickness) solid var(--border-subtle) !important;
+
+    &:hover {
+        border-color: var(--border-hover) !important;
+    }
+}
+.container_H5ozaj /* channel list inner */ {
+    padding-bottom: 0;
+}
+.container_H5ozaj /* channel list inner */,
+    .header_XH4OpX /* server name */ {
+    background: none;
+}
+.scroller_ysO7Gy /* channel list inner scroller */ {
+    margin-bottom: 0;
+}
+
+/* fix discord's idiotic server banners */
+.bannerImage_XH4OpX,
+.bannerImg_XH4OpX {
+    width: 100%;
+}
+.bannerVisible_XH4OpX .headerEllipseBackdrop_XH4OpX {
+    display: none;
+}
+.headerGlass_XH4OpX {
+    top: 0;
+    left: 0;
+    right: 0;
+    width: auto;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.sidebar_pog62O:after /* server list + channel list bottom shadow */ {
+    display: none;
+}
+
+.wrapper_5dqHTG /* remove server list shadow */ {
+    mask: none;
+}
+
+.chat_z_gUBg /* chat group outer */ {
+    border: none !important;
+    background: none;
+}
+.chatContent_z_gUBg {
+    overflow: hidden;
+}
+.container_zrUwGA /* friends page group outer */,
+.page_pog62O {
+    padding-bottom: var(--gap);
+    padding-right: var(--gap);
+    border: none !important;
+    background: none;
+}
+.page_pog62O > .chat_z_gUBg,
+.page_pog62O > .container_zrUwGA {
+    padding: 0;
+}
+
+#app-mount .container_ybUK7Z /* friends, message requests, + other stuff titlebar */ {
+    margin-bottom: var(--gap);
+}
+
+.subtitleContainer_z_gUBg /* chat titlebar */ {
+    margin-bottom: var(--gap);
+}
+.title_z_gUBg /* chat titlebar inner */ {
+    border: none;
+    background: none !important;
+    margin-bottom: 0;
+}
+
+.page_pog62O > div > .chat_z_gUBg > .content_z_gUBg /* chat outer */ {
+    border-left: none;
+}
+.tabBody_zrUwGA /* friends page */ {
+    border: none !important;
+}
+
+.listeningAlong_Zar2Rk /* user panel listening along */ {
+    border-top: none !important;
+}
+
+.container_86es0b /* member list */ {
+    margin-left: var(--gap);
+    overflow: hidden;
+    height: auto;
+    min-width: fit-content;
+}
+.content_z_gUBg > .membersWrap_86es0b /* forum post member list */ {
+    margin-left: var(--gap);
+    overflow: hidden;
+    height: auto;
+    min-width: fit-content;
+}
+.members_86es0b /* member list inner */,
+    .member_86es0b /* member list item */ {
+    background: none;
+}
+
+.resizeHandle_FrbQJp /* resize handle */ {
+    background: transparent;
+}
+
+.privateChannels_u88IQl /* dm list */,
+    .scroller_Bce46W /* dm list inner */ {
+    background: none;
+}
+.scroller_Bce46W /* dm list inner */ {
+    margin-bottom: 0;
+}
+
+.tabBody_zrUwGA /* online friends + active now group outer */ {
+    background: none;
+}
+
+.nowPlayingColumn_zrUwGA /* active now */ {
+    margin-left: var(--gap);
+}
+.container_GNEh_C /* active now inner */ {
+    background: none;
+}
+.scroller_GNEh_C /* active now inner */ {
+    border: none;
+}
+
+.homeWrapper_8iSxT3 /* nitro page group inner */ {
+    border: none;
+    background: none;
+}
+.applicationStore_6U3jXZ /* nitro page group outer */ {
+    background: none;
+}
+
+.shop_Mqg79R /* shop */ {
+    overflow: hidden;
+    height: auto;
+}
+.shop_XBXDcd /* shop inner scroller */ {
+    margin-top: calc(var(--custom-channel-header-height) * -1 - 16px);
+}
+
+.container_ZTJWQo /* quests outer */ {
+    border: none;
+}
+
+/* DM user profile sidebar */
+.aside_HbUF2J {
+    padding: 0;
+    background: none;
+
+    .user-profile-sidebar {
+        margin-left: var(--gap);
+        background-position: center calc(-1 * var(--border-thickness));
+        background-size: 100% calc(100% + 2 * var(--border-thickness));
+        box-shadow: none;
+    }
+}
+
+.searchResultsWrap_QHVbp3 /* search results */ {
+    margin-left: var(--gap);
+}
+
+.notice_Q02kKo /* notice banner */,
+.notice_6g5Jai /* nitro notice */,
+#bd-notices .bd-notice /* BetterDiscord notice */ {
+    margin: 0 var(--gap) var(--gap) 0;
+    border-radius: var(--radius-md);
+    box-sizing: border-box;
+    height: 40px;
+}
+#bd-notices .bd-notice {
+	color: var(--text-0);
+	background-color: var(--accent-2);
+
+	.bd-notice-close {
+		mask: url(https://discord.com/assets/7731c77d99babca1a8faec204d98c380.svg) 50% 50% / 10px 10px no-repeat;
+		background: var(--text-0);
+		height: 100%;
+		width: 40px;
+	}
+}
+
+.container_FrbQJp /* vc chat + titlebar group */ {
+    border: none;
+    background: none;
+}
+.chat_fjXxyy::before /* VC / thread chat shadow */ {
+    display: none;
+}
+.channelChatWrapper_hbKzX7 /* vc chat + titlebar group outer */ {
+    background: none;
+}
+
+.page_pog62O > div > .chatLayerWrapper_FrbQJp /* forum/thread chat outer */ {
+    margin: 0 var(--gap) var(--gap) 0;
+    height: calc(100% - var(--gap));
+}
+.container_FrbQJp /* forum/thread chat */ {
+    padding-left: calc((var(--gap) - var(--chat-resize-handle-width)));
+}
+
+.container_UU236g /* new thread panel */ {
+    background: none;
+}
+.chat_UU236g::before /* new thread panel chat shadow */ {
+    display: none;
+}
+
+.container_I4BhVZ /* server discovery */ {
+    overflow: hidden;
+}
+.backdrop_Y0eJLL /* server discovery top bar */ {
+    background-color: var(--background-base-lower);
+}
+
+/* DM / server VC containers */
+.wrapper_hbKzX7 {
+    background: none;
+}
+.wrapper_hbKzX7.fullScreen_hbKzX7 {
+    margin-top: var(--gap);
+    margin-left: var(--gap);
+    width: calc(100% - var(--gap));
+    height: calc(100% - var(--gap));
+
+    + div + div .container_FrbQJp {
+        margin-top: var(--gap);
+    }
+}
+.popout_9Aa-7R .content_9Aa-7R:has(> div > .wrapper_hbKzX7.fullScreen_hbKzX7) {
+    margin-left: 0;
+}
+/* padding between dm vc and chat*/
+.wrapper_hbKzX7 ~ .content_z_gUBg {
+    padding-top: var(--gap);
+}
+
+/* Fullscreen VC popout backdrop */
+#app-mount::backdrop {
+    display: none;
+}
+
+/* Apply gap to mod view container */
+.sidebarContainer_MLLsfk {
+    margin-inline-start: var(--gap);
+}
+
+/* remove excess background from settings  */
+.standardSidebarView_jnk11m,
+.contentRegion_jnk11m,
+.contentRegionScroller_jnk11m {
+    background: none;
+}
+.standardSidebarView_jnk11m {
+    backdrop-filter: var(--panel-backdrop-filter);
+}
+
+/* remove excess backgrounds */
+.wrapper_oQjLgZ /* message loading placeholders */,
+.wrapper_oQjLgZ > .wrapper_oITdBA {
+    background: none;
+}
+.page_pog62O > .container_rhYbEd /* server boosts page */,
+.page_pog62O > .chat_z_gUBg /* friend page, server members page */ {
+    background: none !important;
+}
+.titleBar_9Aa-7R /* VC popout titlebar */ {
+    background: none;
+}
+
+/* channel messages bar */
+.barBase_j9Vvzj:not(.bottomBar_j9Vvzj) {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    border-radius: var(--radius-sm);
+    padding: 0 8px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+/* "This channel is not in your channel list" header */
+.chatHeaderBar_rsucr8 {
+    margin: 12px;
+    margin-bottom: 0;
+    padding-left: 16px;
+    background-color: var(--bg-3);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+
+    &::after {
+        display: none;
+    }
+}
+
+.bottom_t1P8Sn /* channel list new unreads pill */,
+.unreadBottom_ysO7Gy /* channel list non-community unread pill */ {
+    bottom: 0;
+}
+
+.unreadMentionsIndicatorBottom_5dqHTG /* server list new pill */,
+.unreadMentionsIndicatorTop_5dqHTG {
+    width: calc(var(--guildbar-avatar-size) + var(--custom-guild-list-padding) * 2);
+    padding: calc(var(--custom-guild-list-padding) / 2);
+}
+
+#vc-spotify-player /* vencord spotify plugin */ {
+    background: none;
+}
+
+/* general chat bar improvements */
+.channelTextArea_z_gUBg /* chat bar */ {
+    border-radius: var(--radius-md);
+}
+.form_z_gUBg .themedBackground_2x8-Qn /* chat bar inner */ {
+    background: none;
+}
+.slateTextArea_q99V_- /* actual typing area */ {
+    margin-left: 2px;
+}
+
+/* improve unread divider */
+.divider_4TfzT5 {
+    border-width: var(--divider-thickness);
+    border-radius: var(--divider-thickness);
+}
+.endCap_4TfzT5 {
+    margin-top: calc(var(--divider-thickness) / -2);
+}
+.divider_4TfzT5 .content_4TfzT5 {
+    margin-top: calc(var(--divider-thickness) - var(--divider-thickness) * 2);
+}
+
+/* improve highlighted message styling */
+.message_SY_P2T.mentioned_SY_P2T::before,
+.replying_SY_P2T::before,
+.ephemeral_SY_P2T::before,
+.flashOverlay_EajVQV::before {
+    width: var(--divider-thickness);
+    border-radius: var(--divider-thickness);
+    height: calc(100% - 2 * var(--radius-sm));
+    top: var(--radius-sm);
+    left: calc(var(--radius-sm) / 2);
+}
+.message_SY_P2T,
+.flashOverlay_EajVQV {
+    border-radius: var(--radius-md);
+    margin-left: calc(var(--radius-sm) / 2);
+}
+.flashOverlay_EajVQV {
+    border: 0;
+    background: var(--reply);
+
+    &::before {
+        content: '';
+        position: absolute;
+        background-color: var(--accent-1);
+    }
+}
+
+/* improve server selected marker */
+.item__o8_Xq {
+    width: 4px;
+    border-radius: 4px;
+    margin-left: calc((var(--custom-guild-list-padding) - 4px) / 2);
+}
+
+/* improve embeds */
+.embedFull_XyW1ZT {
+    border: 4px solid var(--border-normal);
+    border-top-color: var(--border-subtle) !important;
+    border-top-width: 1px;
+    border-bottom-color: var(--border-subtle) !important;
+    border-bottom-width: 1px;
+    border-right-color: var(--border-subtle) !important;
+    border-right-width: 1px;
+}
+
+/* improve borders */
+.reaction_MmKct8 /* message reactions */,
+.reactionBtn_MmKct8.forceShow_MmKct8 /* add reaction button */ {
+    border-width: 2px;
+}
+
+/* roundness */
+.embedFull_XyW1ZT /* embeds */,
+.hljs /* code block */,
+.imageWrapper_W6wEGA /* image */,
+.container_g2fiji /* thread link */ {
+    border-radius: var(--radius-md);
+}
+
+.contentWrapper_58b0l2  /* gif panel */,
+.outer_P1YEjQ /* profile/sidebar panel outer */,
+.inner_P1YEjQ /* profile/sidebar panel inner */ {
+    border-radius: var(--radius-lg) !important;
+}
+
+/* profile/sidebar panel outer */
+.outer_P1YEjQ {
+    border: 1px solid var(--border-subtle);
+    background-position: center calc(-1 * var(--border-thickness));
+    background-size: 100% calc(100% + 2 * var(--border-thickness));
+}
+.root_NxZlvf {
+    background: none;
+}
+
+/* Fix border radius when profile editing panel is present */
+#user-profile-editing-panel.isExpanded_s3DB6Y + .outer_P1YEjQ {
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0 !important;
+}
+
+.container_g6VwXp {
+    margin-inline-start: 0;
+    -webkit-margin-start: 0;
+}
+.container_g6VwXp .container_AFi54G /* nameplate */ {
+    border-radius: var(--radius-lg);
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+
+/* Fix screen share modal coloring and spacing */
+.container_dvN-MP:has(> div > .footer_oszuaw) {
+    padding-bottom: 0;
+
+    .sourceOverlayCTA_4HfQya {
+        color: var(--text-3);
+    }
+
+    .footer_oszuaw {
+        border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+
+        .footerContent_oszuaw {
+            padding: var(--space-16) var(--space-24);
+        }
+    }
+}
+.vcd-screen-picker-option-radio[data-checked='true'] span {
+    color: var(--text-0);
+}
+
+/* Activity popout message field */
+.replyInput_39obR1 {
+    background-color: var(--bg-4);
+}
+
+/* keep the divider below the tags row within the bounds of the new forum post input box */
+.tagsDivider_owUmX8 {
+    inset-inline-start: 0px;
+    width: 100%;
+}
+
+/* remove unnecessary backgrounds */
+.app_QbT-Jy,
+#app-mount,
+body {
+    background: transparent !important;
+}
+
+body {
+    --font-primary: var(--font), 'gg sans', 'Noto Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-display: var(--font), 'gg sans', 'Noto Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-code: var(--code-font), 'gg mono', 'Source Code Pro', Consolas, Monaco, monospace;
+}
+
+[class*='scroll'] {
+    will-change: scroll-position;
+}
+.burstGlow_MmKct8 {
+    display: none;
+}
+
+/* animations.css */
+body {
+    --list-item-transition: 0.2s ease; /* transition for list items */
+    --dms-icon-svg-transition: 0.4s ease; /* transition for the dms icon */
+}
+
+@property --animations {
+    syntax: 'off | on';
+    inherits: false;
+    initial-value: on;
+}
+
+@container body style(--animations: on) {
+    /* list hover animations */
+    .wrapper_TNyK-N .link_TNyK-N /* channels */,
+        .container_J1Adu_ /* members */,
+        .channel_zln_tS /* dms */,
+        .side_6zZYhF .item_6zZYhF /* settings */ {
+        transition: margin-left var(--list-item-transition);
+        will-change: margin-left;
+    }
+    .wrapper_TNyK-N:hover .link_TNyK-N,
+    .side_6zZYhF .item_6zZYhF:hover {
+        margin-left: 10px;
+    }
+    .container_J1Adu_:hover,
+    .channel_zln_tS:hover {
+        margin-left: 18px;
+    }
+    /* list hover channel dot */
+    .unread_TNyK-N {
+        border-radius: 50%;
+        width: 8px;
+        height: 8px;
+        margin-left: -4px;
+        transition: var(--list-item-transition);
+        will-change: margin-left;
+    }
+    .wrapper_TNyK-N:hover .unread_TNyK-N {
+        margin-left: 4px;
+    }
+    .typeThread_TNyK-N .unread_TNyK-N {
+        margin-left: -8px;
+    }
+    .wrapper_TNyK-N.typeThread_TNyK-N:hover .unread_TNyK-N {
+        margin-left: 0px;
+    }
+}
+
+/* background-image.css */
+body {
+    --background-image-url: url('');
+}
+
+@property --background-image {
+    syntax: 'off | on';
+    inherits: false;
+    initial-value: off;
+}
+
+@container body style(--background-image: on) {
+    #app-mount .bg_Fd0FEH {
+        background: var(--background-image-url);
+        background-size: cover;
+        background-position: center;
+    }
+}
+
+/* chatbar.css */
+body {
+    --chatbar-height: 47px; /* height of the chatbar (52px by default, 47px to align it with the user panel) */
+
+    --custom-channel-textarea-text-area-height: var(--chatbar-height);
+}
+
+@property --custom-chatbar {
+    syntax: 'off | separated';
+    inherits: false;
+    initial-value: off;
+}
+
+.attachWrapper_7TM4SO {
+    padding-top: 0;
+    padding-bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.icon_kgeBdh {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+.attachButton_2x8-Qn {
+    display: flex;
+    align-items: center;
+}
+
+@container body style(--custom-chatbar: separated) {
+    .chatContent_z_gUBg {
+        background: none;
+        border-radius: 0;
+        border: none;
+        backdrop-filter: none;
+    }
+    .messagesWrapper_8AE1Qq {
+        background-color: var(--background-base-lower);
+        border-radius: var(--radius-lg);
+        border: var(--border-thickness) solid var(--border-subtle);
+        backdrop-filter: var(--panel-backdrop-filter);
+        transition: border-color var(--border-hover-transition);
+        overflow: hidden;
+
+        &:hover {
+            border-color: var(--border-hover);
+        }
+    }
+    .scrollerSpacer_8AE1Qq {
+        height: calc(26px + var(--space-xs));
+    }
+    .scroller_8AE1Qq::-webkit-scrollbar-track {
+        margin-bottom: calc(26px);
+    }
+    .chatContent_z_gUBg:has(> .form_z_gUBg > .typing_U9Tvvz) .messagesWrapper_8AE1Qq::before {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--background-base-lower);
+        height: 26px;
+        border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+        z-index: 2;
+    }
+    .form_z_gUBg {
+        display: flex;
+        flex-direction: column;
+        padding: 0;
+        width: 100%;
+        margin-top: 0;
+    }
+    .typing_U9Tvvz {
+        position: absolute;
+        order: -1;
+        top: calc(-26px + var(--border-thickness) * -1);
+        left: calc(var(--border-thickness));
+        border-radius: 0 0 0 var(--radius-lg);
+        padding: 0 0 0 var(--space-sm);
+        height: 26px;
+    }
+    .channelBottomBarArea_z_gUBg {
+        margin-top: var(--gap);
+    }
+    #app-mount .channelTextArea_z_gUBg {
+        margin: 0;
+        background-color: var(--background-base-lower);
+        border-radius: var(--radius-lg);
+        border: var(--border-thickness) solid var(--border-subtle);
+        backdrop-filter: var(--panel-backdrop-filter);
+        transition: border-color var(--border-hover-transition);
+
+        &:hover {
+            border-color: var(--border-hover);
+        }
+    }
+    .stackedBars_2x8-Qn {
+        background: none !important;
+    }
+    .wrapper_ST_Y69 {
+        margin: var(--gap) 0 0 0;
+        height: var(--chatbar-height);
+        padding: 0;
+        border-radius: var(--radius-lg);
+        border: var(--border-thickness) solid var(--border-subtle);
+        background-color: var(--bg-4);
+        backdrop-filter: var(--panel-backdrop-filter);
+        transition: border-color var(--border-hover-transition);
+
+        &:hover {
+            border-color: var(--border-hover);
+        }
+    }
+    /* "This channel is not in your channel list" header */
+    .chatHeaderBar_rsucr8 {
+        margin: 0px;
+        margin-bottom: var(--gap);
+        padding-left: 28px;
+        border-width: var(--border-thickness);
+        border-radius: var(--radius-lg);
+        background-color: var(--bg-4);
+    }
+}
+
+/* colors.css */
+@property --colors {
+    syntax: 'off | on';
+    inherits: false;
+    initial-value: on;
+}
+
+:root {
+    /* text colors */
+    --text-0: var(--bg-4); /* text on colored elements */
+    --text-1: hsl(220, 45%, 95%); /* other normally white text */
+    --text-2: hsl(220, 25%, 70%); /* headings and important text */
+    --text-3: hsl(220, 20%, 60%); /* normal text */
+    --text-4: hsl(220, 15%, 40%); /* icon buttons and channels */
+    --text-5: hsl(220, 15%, 25%); /* muted channels/chats and timestamps */
+
+    /* background and dark colors */
+    --bg-1: hsla(220, 15%, 20%, 1); /* dark buttons when clicked */
+    --bg-2: hsla(220, 15%, 16%, 1); /* dark buttons */
+    --bg-3: hsla(220, 15%, 13%, 1); /* spacing, secondary elements */
+    --bg-4: hsla(220, 15%, 10%, 1); /* main background color */
+    --hover: hsla(221, 19%, 40%, 0.1); /* channels and buttons when hovered */
+    --active: hsla(220, 19%, 40%, 0.2); /* channels and buttons when clicked or selected */
+    --active-2: hsla(220, 19%, 40%, 0.3); /* extra state for transparent buttons */
+    --message-hover: hsla(220, 0%, 0%, 0.1); /* messages when hovered */
+
+    /* accent colors */
+    --accent-1: var(--blue-1); /* links and other accent text */
+    --accent-2: var(--blue-2); /* small accent elements */
+    --accent-3: var(--blue-3); /* accent buttons */
+    --accent-4: var(--blue-4); /* accent buttons when hovered */
+    --accent-5: var(--blue-5); /* accent buttons when clicked */
+    --accent-new: var(--accent-2); /* stuff that's normally red like mute/deafen buttons */
+    --mention: linear-gradient(to right, color-mix(in hsl, var(--accent-2), transparent 90%) 40%, transparent); /* background of messages that mention you */
+    --mention-hover: linear-gradient(to right, color-mix(in hsl, var(--accent-2), transparent 95%) 40%, transparent); /* background of messages that mention you when hovered */
+    --reply: linear-gradient(to right, color-mix(in hsl, var(--text-3), transparent 90%) 40%, transparent); /* background of messages that reply to you */
+    --reply-hover: linear-gradient(to right, color-mix(in hsl, var(--text-3), transparent 95%) 40%, transparent); /* background of messages that reply to you when hovered */
+
+    /* status indicator colors */
+    --online: var(--green-2); /* change to #40a258 for default */
+    --dnd: var(--red-2); /* change to #d83a41 for default */
+    --idle: var(--yellow-2); /* change to #cc954c for default */
+    --streaming: var(--purple-2); /* change to ##9147ff for default */
+    --offline: var(--text-4); /* change to #82838b for default offline color */
+
+    /* border colors */
+    --border-light: var(--hover); /* general light border color */
+    --border: var(--active); /* general normal border color */
+    --border-hover: var(--active); /* border color of panels when hovered */
+    --button-border: hsl(220, 0%, 100%, 0.1); /* neutral border color of buttons */
+
+    /* base colors */
+    --red-1: oklch(75% 0.12 0);
+    --red-2: oklch(70% 0.12 0);
+    --red-3: oklch(65% 0.12 0);
+    --red-4: oklch(60% 0.12 0);
+    --red-5: oklch(55% 0.12 0);
+
+    --green-1: oklch(75% 0.11 170);
+    --green-2: oklch(70% 0.11 170);
+    --green-3: oklch(65% 0.11 170);
+    --green-4: oklch(60% 0.11 170);
+    --green-5: oklch(55% 0.11 160);
+
+    --blue-1: oklch(75% 0.1 215);
+    --blue-2: oklch(70% 0.1 215);
+    --blue-3: oklch(65% 0.1 215);
+    --blue-4: oklch(60% 0.1 215);
+    --blue-5: oklch(55% 0.1 215);
+
+    --yellow-1: oklch(80% 0.11 90);
+    --yellow-2: oklch(75% 0.11 90);
+    --yellow-3: oklch(70% 0.11 90);
+    --yellow-4: oklch(65% 0.11 90);
+    --yellow-5: oklch(60% 0.11 90);
+
+    --purple-1: oklch(75% 0.11 310);
+    --purple-2: oklch(70% 0.11 310);
+    --purple-3: oklch(65% 0.11 310);
+    --purple-4: oklch(60% 0.11 310);
+    --purple-5: oklch(55% 0.11 310);
+}
+
+@container root style(--colors: on) {
+    body,
+    .theme-dark:not(.custom-user-profile-theme),
+    .theme-light:not(.custom-user-profile-theme) {
+        --app-frame-background: var(--bg-3);
+        --app-frame-border: var(--border);
+        --app-message-embed-secondary-text: var(--text-2);
+        --background-accent: var(--bg-2);
+        --background-base-low: var(--bg-4);
+        --background-base-lower: var(--bg-4);
+        --background-base-lowest: var(--bg-4);
+        --background-brand: var(--accent-2);
+        --background-code: var(--bg-3);
+        --background-code-addition: color-mix(in hsl, var(--green-2), transparent 80%);
+        --background-code-deletion: color-mix(in hsl, var(--red-2), transparent 80%);
+        --background-feedback-critical: color-mix(in hsl, var(--red-2), transparent 80%);
+        --background-feedback-info: color-mix(in hsl, var(--blue-2), transparent 80%);
+        --background-feedback-positive: color-mix(in hsl, var(--green-2), transparent 80%);
+        --background-feedback-warning: color-mix(in hsl, var(--yellow-2), transparent 80%);
+        --background-feedback-notification: var(--accent-new);
+        --background-mod-muted: var(--hover);
+        --background-mod-normal: var(--bg-2);
+        --background-mod-strong: var(--bg-1);
+        --background-mod-subtle: var(--hover);
+        --background-scrim: hsl(0, 0%, 0%, 0.7);
+        --background-scrim-lightbox: hsl(0, 0%, 0%, 0.9);
+        --background-secondary-alt: var(--bg-3);
+        --background-surface-high: var(--bg-3);
+        --background-surface-higher: var(--bg-3);
+        --background-surface-highest: var(--bg-3);
+        /* --background-tile-gradient-pink-end: yellow;
+        --background-tile-gradient-pink-start: lime; */
+        --badge-background-default: var(--accent-2);
+        --badge-expressive-background-default: var(--accent-2);
+        --badge-expressive-text-default: var(--text-0);
+        --badge-notification-background: var(--accent-new);
+        --badge-text-default: var(--text-0);
+        --bg-surface-overlay-tmp: var(--bg-3);
+        --bg-surface-raised: var(--bg-3);
+        --border-feedback-critical: var(--border);
+        --border-focus: var(--border);
+        --border-muted: var(--border-light);
+        --border-normal: var(--border);
+        --border-strong: var(--border);
+        --border-subtle: var(--border);
+        --button-danger-background-disabled: lime;
+        --button-outline-brand-background-hover: blue;
+        --button-outline-brand-border-active: magenta;
+        --button-outline-primary-text: var(--text-1);
+        --card-background-default: var(--bg-3);
+        --card-primary-pressed-bg: lime;
+        --card-secondary-bg: var(--bg-2);
+        --card-secondary-pressed-bg: magenta;
+        --channel-icon: var(--text-4);
+        --channel-text-area-placeholder: var(--text-5);
+        --channels-default: var(--text-4);
+        --channeltextarea-background: var(--border);
+        --chat-background: yellow;
+        --chat-background-default: var(--bg-3);
+        --chat-border: lime;
+        --chat-text-muted: var(--text-5);
+        --checkbox-background-active: blue;
+        --checkbox-background-default: var(--bg-2);
+        --checkbox-background-hover: var(--bg-1);
+        --checkbox-background-selected-default: var(--accent-2);
+        --checkbox-background-selected-hover: var(--accent-3);
+        --checkbox-border-active: var(--border);
+        --checkbox-border-default: var(--border);
+        --checkbox-border-hover: var(--border);
+        --checkbox-border-selected-default: var(--button-border);
+        --checkbox-border-selected-hover: var(--button-border);
+        --checkbox-icon-active: var(--text-0);
+        --chip-blurple-dark-background: magenta;
+        --chip-blurple-dark-text: red;
+        --chip-blurple-light-background: yellow;
+        --chip-blurple-light-text: lime;
+        --chip-blurple-medium-background: blue;
+        --chip-blurple-medium-text: magenta;
+        --chip-gray-dark-background: red;
+        --chip-gray-dark-text: yellow;
+        --chip-gray-light-background: lime;
+        --chip-gray-light-text: blue;
+        --chip-gray-medium-background: magenta;
+        --chip-gray-medium-text: red;
+        --chip-green-dark-background: yellow;
+        --chip-green-dark-text: lime;
+        --chip-green-light-background: blue;
+        --chip-green-light-text: magenta;
+        --chip-green-medium-background: red;
+        --chip-green-medium-text: yellow;
+        --chip-orange-dark-background: lime;
+        --chip-orange-dark-text: blue;
+        --chip-orange-light-background: magenta;
+        --chip-orange-light-text: red;
+        --chip-orange-medium-background: yellow;
+        --chip-orange-medium-text: lime;
+        --chip-pink-dark-background: blue;
+        --chip-pink-dark-text: magenta;
+        --chip-pink-light-background: red;
+        --chip-pink-light-text: yellow;
+        --chip-pink-medium-background: lime;
+        --chip-pink-medium-text: blue;
+        --chip-purple-dark-background: magenta;
+        --chip-purple-dark-text: red;
+        --chip-purple-light-background: yellow;
+        --chip-purple-light-text: lime;
+        --chip-purple-medium-background: blue;
+        --chip-purple-medium-text: magenta;
+        --chip-red-dark-background: red;
+        --chip-red-dark-text: yellow;
+        --chip-red-light-background: lime;
+        --chip-red-light-text: blue;
+        --chip-red-medium-background: magenta;
+        --chip-red-medium-text: red;
+        --chip-yellow-dark-background: yellow;
+        --chip-yellow-dark-text: lime;
+        --chip-yellow-light-background: blue;
+        --chip-yellow-light-text: magenta;
+        --chip-yellow-medium-background: red;
+        --chip-yellow-medium-text: yellow;
+        --content-inventory-media-seekbar-container: var(--bg-1);
+        --content-inventory-overlay-text-primary: var(--text-2);
+        --content-inventory-overlay-text-secondary: var(--text-3);
+        --context-menu-backdrop-background: red;
+        --control-brand-foreground: var(--accent-2);
+        --control-brand-foreground-new: lime;
+        --control-connect-background-active: var(--accent-5);
+        --control-connect-background-default: var(--accent-4);
+        --control-connect-background-hover: var(--accent-3);
+        --control-connect-border-active: var(--button-border);
+        --control-connect-border-default: var(--button-border);
+        --control-connect-border-hover: var(--button-border);
+        --control-connect-icon-active: var(--text-0);
+        --control-connect-icon-default: var(--text-0);
+        --control-connect-icon-hover: var(--text-0);
+        --control-connect-text-active: var(--text-0);
+        --control-connect-text-default: var(--text-0);
+        --control-connect-text-hover: var(--text-0);
+        --control-critical-primary-background-active: var(--red-5);
+        --control-critical-primary-background-default: var(--red-3);
+        --control-critical-primary-background-hover: var(--red-4);
+        --control-critical-primary-border-active: var(--button-border);
+        --control-critical-primary-border-default: var(--button-border);
+        --control-critical-primary-border-hover: var(--button-border);
+        --control-critical-primary-icon-active: var(--text-0);
+        --control-critical-primary-icon-default: var(--text-0);
+        --control-critical-primary-icon-hover: var(--text-0);
+        --control-critical-primary-text-active: var(--text-0);
+        --control-critical-primary-text-default: var(--text-0);
+        --control-critical-primary-text-hover: var(--text-0);
+        --control-critical-secondary-background-active: var(--text-5);
+        --control-critical-secondary-background-default: var(--bg-2);
+        --control-critical-secondary-background-hover: var(--bg-1);
+        --control-critical-secondary-border-active: var(--border-light);
+        --control-critical-secondary-border-default: var(--border-light);
+        --control-critical-secondary-border-hover: var(--border-light);
+        --control-critical-secondary-icon-active: var(--red-2);
+        --control-critical-secondary-icon-default: var(--red-2);
+        --control-critical-secondary-icon-hover: var(--red-2);
+        --control-critical-secondary-text-active: var(--red-2);
+        --control-critical-secondary-text-default: var(--red-2);
+        --control-critical-secondary-text-hover: var(--red-2);
+        --control-expressive-background-active: var(--text-3);
+        --control-expressive-background-default: var(--text-1);
+        --control-expressive-background-hover: var(--text-2);
+        --control-expressive-border-active: var(--button-border);
+        --control-expressive-border-default: var(--button-border);
+        --control-expressive-border-hover: var(--button-border);
+        --control-expressive-icon-active: var(--bg-4);
+        --control-expressive-icon-default: var(--bg-4);
+        --control-expressive-icon-hover: var(--bg-4);
+        --control-expressive-text-active: var(--bg-4);
+        --control-expressive-text-default: var(--bg-4);
+        --control-expressive-text-hover: var(--bg-4);
+        --control-icon-only-background-active: var(--active);
+        --control-icon-only-background-hover: var(--hover);
+        --control-icon-only-border-active: var(--border-light);
+        --control-icon-only-border-hover: var(--border-light);
+        --control-icon-only-icon-active: var(--text-3);
+        --control-icon-only-icon-default: var(--text-4);
+        --control-icon-only-icon-hover: var(--text-3);
+        --control-overlay-primary-background-active: var(--text-3);
+        --control-overlay-primary-background-default: var(--text-1);
+        --control-overlay-primary-background-hover: var(--text-2);
+        --control-overlay-primary-border-active: var(--button-border);
+        --control-overlay-primary-border-default: var(--button-border);
+        --control-overlay-primary-border-hover: var(--button-border);
+        --control-overlay-primary-icon-active: var(--bg-4);
+        --control-overlay-primary-icon-default: var(--bg-4);
+        --control-overlay-primary-icon-hover: var(--bg-4);
+        --control-overlay-primary-text-active: var(--bg-4);
+        --control-overlay-primary-text-default: var(--bg-4);
+        --control-overlay-primary-text-hover: var(--bg-4);
+        --control-overlay-secondary-background-active: hsl(0, 0%, 0%, 0.4);
+        --control-overlay-secondary-background-default: hsl(0, 0%, 0%, 0.5);
+        --control-overlay-secondary-background-hover: hsl(0, 0%, 0%, 0.6);
+        --control-overlay-secondary-border-active: var(--border-light);
+        --control-overlay-secondary-border-default: var(--border-light);
+        --control-overlay-secondary-border-hover: var(--border-light);
+        --control-overlay-secondary-icon-active: var(--text-3);
+        --control-overlay-secondary-icon-default: var(--text-3);
+        --control-overlay-secondary-icon-hover: var(--text-3);
+        --control-overlay-secondary-text-active: var(--text-3);
+        --control-overlay-secondary-text-default: var(--text-3);
+        --control-overlay-secondary-text-hover: var(--text-3);
+        --control-primary-background-active: var(--accent-5);
+        --control-primary-background-default: var(--accent-3);
+        --control-primary-background-hover: var(--accent-4);
+        --control-primary-border-active: var(--button-border);
+        --control-primary-border-default: var(--button-border);
+        --control-primary-border-hover: var(--button-border);
+        --control-primary-icon-active: var(--text-0);
+        --control-primary-icon-default: var(--text-0);
+        --control-primary-icon-hover: var(--text-0);
+        --control-primary-text-active: var(--text-0);
+        --control-primary-text-default: var(--text-0);
+        --control-primary-text-hover: var(--text-0);
+        --control-secondary-background-active: var(--text-5);
+        --control-secondary-background-default: var(--bg-2);
+        --control-secondary-background-hover: var(--bg-1);
+        --control-secondary-border-active: var(--border-light);
+        --control-secondary-border-default: var(--border-light);
+        --control-secondary-border-hover: var(--border-light);
+        --control-secondary-icon-active: var(--text-3);
+        --control-secondary-icon-default: var(--text-3);
+        --control-secondary-icon-hover: var(--text-3);
+        --control-secondary-text-active: var(--text-3);
+        --control-secondary-text-default: var(--text-3);
+        --control-secondary-text-hover: var(--text-3);
+        --creator-revenue-icon-gradient-end: blue;
+        --creator-revenue-icon-gradient-start: magenta;
+        --creator-revenue-info-box-background: red;
+        --creator-revenue-info-box-border: yellow;
+        --creator-revenue-locked-channel-icon: lime;
+        --creator-revenue-progress-bar: blue;
+        --embed-background: magenta;
+        --embed-background-alternate: red;
+        --experimental-avatar-embed-bg: yellow;
+        /* --expressive-gradient-blue-end: lime;
+        --expressive-gradient-blue-start: blue;
+        --expressive-gradient-green-end: magenta;
+        --expressive-gradient-green-start: red;
+        --expressive-gradient-nitro-green-end: yellow;
+        --expressive-gradient-nitro-green-start: lime;
+        --expressive-gradient-nitro-pink-end: blue;
+        --expressive-gradient-nitro-pink-start: magenta;
+        --expressive-gradient-pink-end: red;
+        --expressive-gradient-pink-start: yellow;
+        --expressive-gradient-purple-end: lime;
+        --expressive-gradient-purple-start: blue;
+        --expressive-gradient-tenure-badge-bronze-end: magenta;
+        --expressive-gradient-tenure-badge-bronze-start: red;
+        --expressive-gradient-tenure-badge-diamond-end: yellow;
+        --expressive-gradient-tenure-badge-diamond-start: lime;
+        --expressive-gradient-tenure-badge-emerald-end: blue;
+        --expressive-gradient-tenure-badge-emerald-start: magenta;
+        --expressive-gradient-tenure-badge-gold-end: red;
+        --expressive-gradient-tenure-badge-gold-start: yellow;
+        --expressive-gradient-tenure-badge-opal-end: lime;
+        --expressive-gradient-tenure-badge-opal-start: blue;
+        --expressive-gradient-tenure-badge-platinum-end: magenta;
+        --expressive-gradient-tenure-badge-platinum-start: red;
+        --expressive-gradient-tenure-badge-ruby-end: yellow;
+        --expressive-gradient-tenure-badge-ruby-start: lime;
+        --expressive-gradient-tenure-badge-silver-end: blue;
+        --expressive-gradient-tenure-badge-silver-start: magenta; */
+        --gradient-progress-pill-background: var(--text-5);
+        --home-background: var(--bg-4);
+        --icon-default: var(--text-4);
+        --icon-feedback-critical: var(--red-1);
+        --icon-feedback-info: var(--blue-1);
+        --icon-feedback-positive: var(--green-1);
+        --icon-feedback-warning: var(--yellow-1);
+        --icon-invert: magenta;
+        --icon-link: var(--text-4);
+        --icon-muted: var(--text-5);
+        --icon-status-dnd: var(--dnd);
+        --icon-status-idle: var(--idle);
+        --icon-status-offline: var(--offline);
+        --icon-status-online: var(--online);
+        --icon-strong: var(--text-3);
+        --icon-subtle: var(--text-4);
+        --icon-transparent: lime;
+        --icon-voice-muted: var(--accent-new);
+        --input-background-default: var(--bg-3);
+        --input-background-error-default: color-mix(in hsl, var(--red-2), transparent 90%);
+        --input-border-active: var(--accent-2);
+        --input-border-default: var(--border-light);
+        --input-border-error-default: var(--red-2);
+        --input-border-error-hover: blue;
+        --input-border-hover: var(--border);
+        --input-border-readonly: red;
+        --input-foreground-placeholder: yellow;
+        --input-icon-default: var(--text-4);
+        --input-placeholder-text-default: var(--text-5);
+        --input-text-default: var(--text-3);
+        --input-text-error-default: var(--text-3);
+        --interactive-background-active: var(--active);
+        --interactive-background-hover: var(--hover);
+        --interactive-background-selected: var(--active);
+        --interactive-icon-active: var(--text-3);
+        --interactive-icon-default: var(--text-4);
+        --interactive-icon-hover: var(--text-3);
+        --interactive-muted: var(--text-5);
+        --interactive-text-active: var(--text-3);
+        --interactive-text-default: var(--text-4);
+        --interactive-text-hover: var(--text-3);
+        --logo-primary: yellow;
+        --mention-background: color-mix(in hsl, var(--accent-2), transparent 90%);
+        --mention-foreground: var(--accent-1);
+        --message-automod-background-default: lime;
+        --message-automod-background-hover: blue;
+        --message-background-hover: var(--message-hover);
+        --message-highlight-background-default: var(--reply);
+        --message-highlight-background-hover: var(--reply-hover);
+        --message-mentioned-background-default: var(--mention);
+        --message-mentioned-background-hover: var(--mention-hover);
+        --message-reacted-background-default: color-mix(in hsl, var(--accent-2), transparent 80%);
+        --message-reacted-text-default: var(--text-2);
+        --mobile-background-scrim-opaque: magenta;
+        --mobile-expression-picker-background-default: red;
+        --mobile-text-heading-primary: yellow;
+        --modal-background: var(--bg-4);
+        --modal-footer-background: var(--bg-4);
+        --navigator-header-tint: lime;
+        --notice-background-critical: var(--bg-3);
+        --notice-background-info: var(--blue-3);
+        --notice-background-positive: var(--green-3);
+        --notice-background-warning: var(--yellow-3);
+        --notice-text-critical: var(--text-0);
+        --notice-text-info: var(--text-0);
+        --notice-text-positive: var(--text-0);
+        --notice-text-warning: var(--text-0);
+        --overlay-backdrop-lightbox: yellow;
+        --panel-bg: lime;
+        --polls-normal-image-background: blue;
+        --polls-victor-fill: color-mix(in hsl, var(--green-2), transparent 90%);
+        --polls-voted-fill: color-mix(in hsl, var(--accent-2), transparent 90%);
+        /* --premium-nitro-pink-text: magenta; */
+        --profile-gradient-note-background: red;
+        --profile-gradient-overlay: yellow;
+        --profile-gradient-overlay-synced-with-user-theme: lime;
+        --profile-gradient-role-pill-background: blue;
+        --profile-gradient-role-pill-border: magenta;
+        --profile-gradient-section-box: red;
+        --progressbar-indicator-background: var(--accent-2);
+        --progressbar-track-background: var(--bg-2);
+        --radio-background-active: var(--bg-1);
+        --radio-background-default: var(--bg-2);
+        --radio-background-hover: var(--bg-1);
+        --radio-background-selected-default: var(--accent-2);
+        --radio-background-selected-hover: var(--accent-3);
+        --radio-border-active: var(--border);
+        --radio-border-default: var(--border);
+        --radio-border-hover: var(--border);
+        --radio-border-selected-default: var(--button-border);
+        --radio-border-selected-hover: var(--button-border);
+        --radio-foreground-active: yellow;
+        --radio-foreground-default: lime;
+        --radio-foreground-hover: blue;
+        --radio-thumb-background-active: var(--text-0);
+        --reaction-background-active: var(--active);
+        --reaction-background-default: var(--hover);
+        --reaction-background-hover: var(--active);
+        --reaction-background-reacted-default: color-mix(in hsl, var(--accent-2), transparent 80%);
+        --reaction-background-reacted-hover: color-mix(in hsl, var(--accent-2), transparent 70%);
+        --reaction-border-active: var(--border);
+        --reaction-border-default: var(--border-light);
+        --reaction-border-hover: var(--border-light);
+        --reaction-border-reacted-default: var(--accent-2);
+        --reaction-text-active: var(--text-2);
+        --reaction-text-default: var(--text-3);
+        --reaction-text-hover: var(--text-2);
+        --reaction-text-reacted-default: var(--text-1);
+        --redesign-button-active-background: red;
+        --redesign-button-active-pressed-background: yellow;
+        --redesign-button-active-text: lime;
+        --redesign-button-danger-background: blue;
+        --redesign-button-destructive-background: magenta;
+        --redesign-button-destructive-pressed-background: red;
+        --redesign-button-destructive-text: yellow;
+        --redesign-button-overlay-alpha-background: hsl(0, 0%, 0%, 0.5);
+        --redesign-button-overlay-alpha-pressed-background: hsl(0, 0%, 0%, 0.7);
+        --redesign-button-overlay-alpha-text: var(--text-3);
+        --redesign-button-positive-background: red;
+        --redesign-button-premium-primary-pink-for-gradient: yellow;
+        --redesign-button-premium-primary-pressed-background: lime;
+        --redesign-button-premium-primary-purple-for-gradient: blue;
+        --redesign-button-premium-primary-purple-for-gradient-2: magenta;
+        --redesign-button-primary-alt-border: red;
+        --redesign-button-primary-background: yellow;
+        --redesign-button-primary-overlay-background: lime;
+        --redesign-button-primary-overlay-pressed-background: blue;
+        --redesign-button-primary-overlay-text: magenta;
+        --redesign-button-primary-pressed-background: red;
+        --redesign-button-primary-text: yellow;
+        --redesign-button-secondary-background: var(--bg-2);
+        --redesign-button-secondary-border: blue;
+        --redesign-button-secondary-overlay-background: magenta;
+        --redesign-button-secondary-overlay-pressed-background: red;
+        --redesign-button-secondary-overlay-text: yellow;
+        --redesign-button-secondary-pressed-background: var(--bg-1);
+        --redesign-button-secondary-pressed-border: blue;
+        --redesign-button-secondary-text: var(--text-3);
+        --redesign-button-selected-background: magenta;
+        --redesign-button-selected-pressed-background: red;
+        --redesign-button-selected-text: yellow;
+        --redesign-button-tertiary-background: lime;
+        --redesign-button-tertiary-pressed-background: blue;
+        --redesign-button-tertiary-pressed-text: magenta;
+        --redesign-button-tertiary-text: red;
+        --scrollbar-auto-scrollbar-color-thumb: yellow;
+        --scrollbar-auto-scrollbar-color-track: lime;
+        --scrollbar-auto-thumb: var(--bg-1);
+        --scrollbar-auto-track: transparent;
+        --scrollbar-thin-thumb: var(--bg-1);
+        --scrollbar-thin-track: transparent;
+        --slider-track-background: var(--bg-2);
+        --spine-default: var(--text-5);
+        --spoiler-hidden-background: yellow;
+        --spoiler-hidden-background-hover: lime;
+        --spoiler-revealed-background: blue;
+        --status-danger: var(--red-2);
+        --status-online: var(--green-2);
+        --status-positive: var(--green-2);
+        --status-positive-background: var(--green-2);
+        --status-positive-text: magenta;
+        --status-speaking: var(--green-2);
+        --status-warning: var(--yellow-2);
+        --status-warning-background: red;
+        --status-warning-text: yellow;
+        --switch-background-active: lime;
+        --switch-background-default: var(--bg-2);
+        --switch-background-hover: var(--bg-2);
+        --switch-background-selected-default: var(--accent-2);
+        --switch-background-selected-hover: var(--accent-2);
+        --switch-border-default: var(--border);
+        --switch-border-hover: var(--border-hover);
+        --switch-border-selected-default: var(--border-light);
+        --switch-border-selected-hover: var(--border-hover);
+        --switch-thumb-background-default: var(--text-3);
+        --switch-thumb-background-selected-default: var(--text-0);
+        --switch-thumb-icon-active: blue;
+        --switch-thumb-icon-default: magenta;
+        --text-brand: var(--accent-1);
+        /* --text-code: red;
+        --text-code-addition: yellow;
+        --text-code-builtin: lime;
+        --text-code-bullet: blue;
+        --text-code-comment: magenta;
+        --text-code-deletion: red;
+        --text-code-keyword: yellow;
+        --text-code-section: lime;
+        --text-code-string: blue;
+        --text-code-tag: magenta;
+        --text-code-title: red;
+        --text-code-variable: yellow; */
+        --text-default: var(--text-3);
+        --text-feedback-critical: var(--red-1);
+        --text-feedback-info: var(--accent-1);
+        --text-feedback-positive: var(--green-1);
+        --text-feedback-warning: var(--yellow-1);
+        --text-invert: blue;
+        --text-link: var(--accent-1);
+        --text-muted: var(--text-5);
+        --text-overlay-dark: magenta;
+        --text-overlay-light: var(--text-0);
+        --text-status-dnd: var(--dnd);
+        --text-status-idle: var(--idle);
+        --text-status-offline: var(--offline);
+        --text-status-online: var(--online);
+        --text-strong: var(--text-2);
+        --text-subtle: var(--text-4);
+        --textbox-markdown-syntax: var(--text-4);
+        --thread-channel-spine: blue;
+        --user-profile-activity-toolbar-background: magenta;
+        --user-profile-background-hover: var(--hover);
+        --user-profile-border: var(--border);
+        --user-profile-note-background-focus: var(--bg-4);
+        --user-profile-overlay-background: var(--bg-4);
+        --user-profile-overlay-background-hover: var(--hover);
+        --user-profile-toolbar-background: var(--bg-3);
+        --user-profile-toolbar-border: var(--border);
+
+        --white: var(--text-0);
+        --white-500: var(--text-0);
+
+        --brand-260: var(--accent-2);
+        --brand-360: var(--accent-2);
+        --brand-500: var(--accent-2);
+        --blurple-50: var(--accent-2);
+
+        --red-400: var(--red-2);
+        --red-500: var(--red-3);
+
+        --green-360: var(--green-2); /* seems to be mostly used by vencord plugins */
+        --yellow-300: var(--yellow-2); /* voice settings sensitivity bar */
+        --primary-400: var(--text-4);
+    }
+
+    .custom-user-profile-theme {
+        --white: var(--text-1);
+        --white-500: var(--text-1);
+    }
+
+    /* DM user profile sidebar */
+    .user-profile-sidebar:not(.custom-user-profile-theme) {
+        background: var(--bg-4) !important;
+    }
+
+    /* Discord video player */
+    .themeAurora_aCnSGZ,
+    .themeBlurple_aCnSGZ,
+    .themeMidnight_aCnSGZ,
+    .themeNitro_aCnSGZ {
+        --custom-dvp-fill: linear-gradient(90deg,var(--background-brand),var(--accent-1));
+        --custom-dvp-track: var(--bg-2);
+        --custom-dvp-buffer: var(--text-4);
+        --custom-dvp-playhead-bg: var(--text-0);
+        --custom-dvp-hover-bg: radial-gradient(ellipse at center,var(--bg-1),transparent 75%);
+        --custom-dvp-speed-bg: var(--bg-1);
+        --custom-dvp-speed-badge-ink: var(--text-0);
+        --custom-dvp-slider-track: var(--bg-2);
+        --custom-dvp-slider-ring: var(--accent-2);
+        --custom-dvp-preview-border: var(--border);
+        --custom-dvp-popout-bg: linear-gradient(135deg,var(--bg-2),transparent 70%),var(--background-surface-high);
+
+        /* Player controls */
+        .videoFooterCont_hFq1lM {
+            --white: var(--text-1);
+        }
+        .videoContInnerRelative_hFq1lM {
+            --text-overlay-light: var(--text-1);
+
+            .grabber_p3RiOL {
+                background-color: var(--text-0);
+            }
+        }
+    }
+
+    ::placeholder {
+        color: var(--text-5);
+    }
+
+    .bg_Fd0FEH /* main background */ {
+        background: var(--bg-3);
+    }
+
+    .clickable_ybUK7Z .icon_ybUK7Z /* main top bar icons */,
+    .clickable_fErCLM {
+        color: var(--text-4);
+    }
+    .clickable_ybUK7Z:hover .icon_ybUK7Z {
+        color: var(--text-3);
+    }
+
+    .modeUnreadImportant_TNyK-N .icon_TNyK-N,
+    .wrapper_TNyK-N:hover .icon_TNyK-N /* correct channel icon color */ {
+        color: var(--text-3);
+    }
+
+    .text_U9Tvvz > strong /* xxx is typing.. */ {
+        color: var(--text-3);
+    }
+
+    .hiddenVisually_FX8kaC[aria-expanded="false"] > .folderPreviewWrapper_RTMSuZ /* collapsed folders */ {
+        --background-primary: var(--bg-3);
+    }
+
+    .panel_8eCwJY /* game activity panel */,
+        .container_DwQMm_ /* background between vc and vc chat */ {
+        background: none;
+    }
+
+    /* dm profile panel custom background footer */
+    .footerButton_YBm90d,
+    .footerButton_YBm90d::before {
+        background-color: transparent !important;
+    }
+
+    .sidebarRegionScroller_jnk11m /* server and channel settings sidebar */,
+    .sidebar_cR4ic2 /* user settings sidebar */ {
+        background-color: var(--bg-3);
+    }
+    .side_6zZYhF .item_6zZYhF:hover /* settings tab */ {
+        background-color: var(--bg-3) !important;
+    }
+    .side_6zZYhF .item_6zZYhF:active,
+    .side_6zZYhF .item_6zZYhF.selected_6zZYhF {
+        background-color: var(--bg-2) !important;
+    }
+
+    /* User settings searchbar */
+    .fixedContent_cR4ic2 {
+        &::after {
+            background: linear-gradient(to bottom,var(--bg-3),transparent);
+        }
+
+        .wrapper_UcGqzv {
+            background-color: var(--bg-4);
+        }
+    }
+
+    .participantsButton_1uD6uZ /* vc participants button */,
+    .voiceBar_t1P8Sn /* n in voice bar (channel list) */,
+    .mainCard_BkGrJJ /* form posts */ {
+        background-color: var(--bg-3);
+    }
+
+    .colorable_K9Xq13.primaryDark_K9Xq13,
+        .reaction_UNkajC /* forum post reaction */ {
+        background-color: var(--bg-2);
+    }
+
+    .colorPickerSwatch_BorJ2C[style="background-color: rgb(88, 101, 242);"] /* folder color picker swatch */,
+    .newBadge_SOY5H6 .badge_4guu7- /* forum post new badge */,
+    .mentioned_SY_P2T:before /* mention message left edge */ {
+        background-color: var(--accent-2) !important;
+    }
+    .replying_SY_P2T:before /* reply message left edge */ {
+        background-color: var(--text-2) !important;
+    }
+
+    #app-mount .message_SY_P2T.replying_SY_P2T:hover /* override fix for message reply hover */ {
+        background: var(--reply-hover);
+    }
+
+    .voiceBar_t1P8Sn .barText_t1P8Sn, .voiceChannelsIcon_t1P8Sn /* x in voice bar text */,
+    .activeButtonChild_plpOf8 /* message bar send button icon */,
+    #app-mount .button_plpOf8:hover .activeButtonChild_plpOf8 {
+        color: var(--accent-2);
+    }
+
+    .ephemeral_SY_P2T /* ephemeral messages */ {
+        background: var(--mention) !important;
+    }
+    .ephemeral_SY_P2T:hover {
+        background: var(--mention-hover) !important;
+    }
+
+    .botTagRegular_feVUtO /* bot tag */ {
+        background-color: var(--accent-2);
+    }
+    .botTagOP_feVUtO /* forum post op tag */ {
+        color: var(--text-0);
+    }
+
+    .productCardBadge_Ruy7qb {
+        background-color: var(--bg-2) !important;
+        color: var(--text-3) !important;
+    }
+
+    #app-mount .addFriend_zrUwGA:hover /* add friend button hover */ {
+        color: var(--text-0);
+    }
+    #app-mount .addFriend_zrUwGA[aria-selected=true] /* add friend button selected */ {
+        background-color: var(--accent-5) !important;
+        color: var(--text-0);
+    }
+
+    /* Vencord/Equicord switches */
+    .vc-switch-container {
+        background-color: var(--bg-1) !important;
+        transition: background-color 0.2s ease;
+        border-radius: var(--radius-lg);
+    }
+    .vc-switch-container.vc-switch-checked {
+        background-color: var(--accent-2) !important;
+    }
+    .vc-switch-container .vc-switch-slider > svg > path {
+        fill: var(--bg-1) !important;
+        transition: fill 0.2s ease;
+    }
+    .vc-switch-container.vc-switch-checked .vc-switch-slider > svg > path {
+        fill: var(--accent-2) !important;
+    }
+    .vc-switch-container .vc-switch-slider rect[fill='white'] {
+        fill: var(--text-3) !important;
+        transition: fill 0.2s ease;
+    }
+    .vc-switch-container.vc-switch-checked .vc-switch-slider rect[fill='white'] {
+        fill: var(--text-0) !important;
+    }
+    .vc-plugins-restart-button {
+        background-color: var(--text-status-idle) !important;
+    }
+    .vc-notice-text {
+        color: var(--text-2) !important;
+    }
+
+    .refreshIcon_jqZBm0 /* settings radiobutton center */ {
+        fill: var(--text-0);
+    }
+
+    .categoryText_d2GpC2 /* gif chooser category names */,
+        .backButton_qOjco6 /* stream preview back button */,
+        .viewersIcon_Xa_Vtp /* stream preview viewers icon */,
+        .bottomControls_qOjco6 /* stream preview viewer number */,
+        .pictureInPictureVideo_qOjco6 .controlIcon_K9Xq13 /* stream preview control icon */,
+        .bannerVisible_XH4OpX .name_XH4OpX /* server name over banner image */,
+        .mediaMosaicAltText_j9Vvzj /* image alt text label */,
+        .bannerButton_C4gRrZ /* profile banner corner buttons */,
+        .embed_v5eeZH /* embed primary text */ {
+        color: var(--text-1);
+    }
+    .participantName_ScIiLS /* stream preview participant name */ {
+        color: var(--text-1) !important;
+    }
+    .playPausePopIcon_FJ99sr > path /* video play/pause popup */,
+    .normalIconColor_M2FQyv /* shop favorite button icon */ {
+        fill: var(--text-1);
+    }
+    .headerTitle_qOjco6:hover /* stream preview header title hover underline */ {
+        border-color: var(--text-1) !important;
+    }
+    .controlIcon_FJ99sr /* video play button */,
+        .wrapper_FJ99sr /* video time */,
+        .iconWrapper_ifLhOx /* video initial play button */,
+        .wrapper_lj7V-K /* youtube embed play button */,
+        .viewersIcon_Xa_Vtp:hover /* stream preview viewers icon */ ,
+        .headerTitle_qOjco6:hover .backButton_qOjco6 /* stream preview back button hover */,
+        .viewersIcon_Xa_Vtp:hover /* stream preview viewers icon */,
+        .pictureInPictureVideo_qOjco6 .controlIcon_K9Xq13:hover /* stream preview control icon */ {
+        color: var(--text-2);
+    }
+    .wrapper_lj7V-K a:link,
+        .wrapper_lj7V-K a:visited {
+        color: var(--text-2) !important;
+    }
+    .downloadHoverButtonIcon_BwHv05 /* video download button */,
+    .iconContainer_1uD6uZ>svg /* vc participants button icon */,
+    .selectedIcon_7NOr2f /* vc selected camera icon */,
+    .colorable_K9Xq13.primaryDark_K9Xq13 .centerIcon_K9Xq13 /* vc icon button */,
+    .colorable_K9Xq13.primaryDark_K9Xq13 /* vc icon button nub */,
+    .iconBadge_rwEpIL.base_lMvXrQ /* server vc badge */,
+    #app-mount .message_aTnRjo /* you have unsaved settings message */,
+    .friendRequestsButton_QwUPp6 .base_lMvXrQ /* inbox friend request number */,
+    .colorable_K9Xq13.primaryDark_K9Xq13, .colorable_K9Xq13.primaryDark_K9Xq13 .centerIcon_K9Xq13 /* vc buttons */,
+    .item_xyJHva.active_xyJHva /* settings items active */,
+    .interactive_zln_tS.interactiveSelected_zln_tS /* dms list items active */,
+    .controlIcon_FJ99sr:hover /* video play button hover */ {
+        color: var(--text-3);
+    }
+    .status_7NOr2f path[fill='var(--white)'],
+        .emptyChannelIcon_w6h4R2 path[fill='var(--white)'] /* channel start icon */ {
+        fill: var(--text-3);
+    }
+    /* slider grabber (vc volume, settings, spotify plugin) */
+    .grabber_p3RiOL,
+    .grabber_OnqacX {
+        background-color: var(--text-3);
+    }
+    .badge_4guu7- /* new text badge (right click on person in vc) */ {
+        color: var(--text-0);
+    }
+    .badge_4guu7-[style='background-color: var(--primary-500);'] /* vc stream quality badge */ {
+        background-color: var(--bg-2) !important;
+        --white-500: var(--text-3);
+    }
+    .qualityIndicatorFullQuality__be5Bx {
+        color: var(--text-3);
+    }
+
+    .unread_oJAkDB /* new unreads bar (channel list */,
+        .item_xyJHva /* settings items */,
+        .interactive_zln_tS /* dms list items */ {
+        color: var(--text-4);
+    }
+
+    .colorable_K9Xq13.white_K9Xq13 /* vc icon button nub when white */ {
+        background-color: var(--primary-130);
+        color: var(--bg-4);
+    }
+
+    .iconBadge_rwEpIL.isCurrentUserConnected_rwEpIL /* green vc badge when connected */ {
+        color: var(--text-0);
+    }
+
+    .lookOutlined_9OQtot.colorWhite_9OQtot /* outline buttons */ {
+        border-color: var(--text-5);
+        color: var(--text-3);
+    }
+
+    .container_g6VwXp /* user panel buttons */,
+        .numberBadge_lMvXrQ  /* unread number badge */,
+        .toolbar_ybUK7Z /* toolbar button strikethroughs */ {
+        --status-danger: var(--accent-new);
+    }
+
+    .container_g6VwXp .button_Y-8oZW.redGlow_Y-8oZW /* user panel button backgrounds*/ {
+        background-color: color-mix(in hsl, var(--accent-new), transparent 90%);
+    }
+    .container_g6VwXp .button_Y-8oZW.enabled_Y-8oZW.redGlow_Y-8oZW:hover /* user panel button backgrounds hover */ {
+        background-color: color-mix(in hsl, var(--accent-new), transparent 80%);
+    }
+
+    .divider_SY_P2T /* unread divider */ {
+        --divider-color: var(--accent-new);
+    }
+
+    .icon_M3qk4j > circle[fill="#C12A35"] /* server settings icon badge */ {
+        fill: var(--accent-new) !important;
+    }
+
+    .iconBadge_ybUK7Z /* icon badge */,
+        .mentionsBar_t1P8Sn /* new mention pill */,
+        .mention_oJAkDB /* server list new mention pill */ {
+        background-color: var(--accent-new);
+    }
+
+    .mention_oJAkDB:active {
+        background-color: color-mix(in hsl, var(--accent-new), black 10%);
+    }
+
+    .newMessagesBar_j9Vvzj /* unread bar */ {
+        background-color: var(--accent-3);
+    }
+    .barButtonAlt_j9Vvzj /* unread bar mark as read button */ {
+        --control-secondary-background-default: var(--accent-3);
+        --control-secondary-background-hover: var(--accent-4);
+    }
+
+    .colorable_K9Xq13.red_K9Xq13:hover /* vc disconnect button hover */ {
+        background-color: var(--red-4);
+    }
+    .button_Z0MHyc.dangerous_Z0MHyc:hover /* image attachment delete button hover in chat bar */ {
+        color: var(--red-4);
+    }
+    .contentWrapper_58b0l2 ::-webkit-scrollbar-thumb /* gif picker scrollbar */ {
+        background-color: var(--bg-1);
+    }
+
+    .circleIconButton_g8YUxD /* new server button */ {
+        color: var(--text-3);
+    }
+    .circleIconButton_g8YUxD:hover {
+        color: var(--bg-4);
+    }
+
+    .tooltipGrey_3_v8qp /* spotify plugin time tooltip */ {
+        color: var(--text-3);
+        background-color: var(--bg-3);
+    }
+
+    .textContentFooter_x1LvFB /* forum post image fade */ {
+        background: linear-gradient(0deg, var(--bg-4), transparent);
+    }
+
+    .result_H8nOze:after /* remove gif hover overlay */ {
+        display: none;
+    }
+    .result_H8nOze:hover /* gif hover */ {
+        outline: 2px solid var(--accent-2);
+    }
+
+    .reactionBtn_MmKct8.forceShow_MmKct8:hover /* fix add reaction button border hover */ {
+        border-color: var(--bg-2);
+    }
+
+    /* status indicators */
+    rect[fill='#84858d'] {
+        fill: var(--offline);
+    }
+    .status_PlwcO5[style='background-color: rgb(132, 133, 141);'] {
+        background-color: var(--offline) !important;
+    }
+    rect[fill='#45a366'],
+        path[fill='#45a366'] /* status activity icon */,
+        path[fill='var(--status-positive)'] /* status activity icon */,
+        .vc-platform-indicator > svg[fill="#45a366"] {
+        fill: var(--online);
+    }
+    .status_PlwcO5[style='background-color: rgb(69, 163, 102);'] {
+        background-color: var(--online) !important;
+    }
+    rect[fill='#ffc04e'],
+    .vc-platform-indicator > svg[fill='#ffc04e'] {
+        fill: var(--idle);
+    }
+    .status_PlwcO5[style='background-color: rgb(255, 192, 78);'] {
+        background-color: var(--idle) !important;
+    }
+    rect[fill='#da3e44'],
+    .vc-platform-indicator > svg[fill='#da3e44'] {
+        fill: var(--dnd);
+    }
+    .status_PlwcO5[style='background-color: rgb(218, 62, 68);'] {
+        background-color: var(--dnd) !important;
+    }
+    rect[fill='#9147ff'] {
+        fill: var(--streaming);
+    }
+    div[style='display: flex; justify-content: center; align-items: center; border-radius: 5px; background-color: rgb(69, 163, 102); height: 10px; width: 25px;'] {
+        background-color: var(--online) !important;
+    }
+
+    /* fix radio bar button colors */
+    .radioBar_jqZBm0[style='--radio-bar-accent-color: var(--yellow-360); padding: 10px;'] {
+        --radio-bar-accent-color: var(--yellow-2) !important;
+    }
+    .radioBar_jqZBm0[style='--radio-bar-accent-color: var(--green-360); padding: 10px;'] {
+        --radio-bar-accent-color: var(--green-2) !important;
+    }
+    .radioBar_jqZBm0[style='--radio-bar-accent-color: var(--red-400); padding: 10px;'] {
+        --radio-bar-accent-color: var(--red-2) !important;
+    }
+
+    #vc-spotify-player {
+        --vc-spotify-green: var(--accent-2);
+    }
+
+    .vcd-screen-picker-option-radio[data-checked='true'] .defaultColor_MMUIw6 {
+        color: var(--text-0);
+    }
+
+    .memberRowContainer_DC2Jmc.memberSelected_DC2Jmc td {
+        background: var(--bg-3);
+    }
+
+    :is(div, span, code, a)::selection,
+    .highlight {
+        background: var(--accent-3);
+        color: var(--text-0);
+    }
+
+    .switchIndicator_9AraPt {
+        transition: 0.2s ease;
+        border: 1px solid var(--border-light) !important;
+
+        /* Off state */
+        &[style^='opacity: 1; background-color: rgba(0, 0, 0, 0.12)'] {
+            background-color: var(--bg-3) !important;
+
+            .thumb_9AraPt > rect {
+                fill: var(--text-3) !important;
+            }
+        }
+
+        /* Default state */
+        &[style^='opacity: 1; background-color: rgb(88, 101, 242)'] {
+            background-color: var(--accent-3) !important;
+            border: 1px solid var(--button-border) !important;
+        }
+
+        /* Hovered state */
+        &[style^='opacity: 1; background-color: rgb(68, 82, 187)'] {
+            background-color: var(--accent-4) !important;
+        }
+
+        /* Disabled state */
+        &[style^='opacity: 0.5; background-color: rgb(88, 101, 242)'] {
+            background-color: var(--accent-3) !important;
+        }
+
+        /* Clicked state */
+        &:has(> svg:not([style='left: 1px;'])) {
+            &:has(rect:not([height='16'])) {
+                background-color: var(--accent-5) !important;
+            }
+
+            .thumb_9AraPt > svg path {
+                fill: var(--accent-2);
+            }
+        }
+
+        .thumb_9AraPt > rect {
+            transition: 0.2s ease;
+            fill: var(--bg-4) !important;
+        }
+    }
+
+    .selectedPill_T14dfz {
+        border-color: var(--accent-2) !important;
+    }
+
+    /* Follow channel footer */
+    .wrapper_ST_Y69 {
+        background-color: var(--bg-3);
+    }
+
+    /* VC popout background */
+    #app-mount .popout_9Aa-7R {
+        background-color: var(--bg-3);
+    }
+
+    .colorable_K9Xq13.primaryDark_K9Xq13.active_K9Xq13:not(.disabled_K9Xq13),
+    .colorable_K9Xq13.primaryDark_K9Xq13:hover:not(.disabled_K9Xq13) {
+        background-color: var(--bg-1);
+    }
+}
+
+/* BetterFriendList neutral counters in the Friends tabs. */
+:is([class^="tabBar_"], [class*=" tabBar_"])
+    :is([class^="badge_"], [class*=" badge_"]):is([class^="numberBadge_"], [class*=" numberBadge_"]):not([style*="background-color" i]) {
+    color: var(--text-1);
+    background-color: var(--bg-1);
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    block-size: 18px;
+    min-inline-size: 18px;
+    padding-inline: 4px;
+    border-radius: 999px;
+    flex: none;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (forced-colors: active) {
+    :is([class^="tabBar_"], [class*=" tabBar_"])
+        :is([class^="badge_"], [class*=" badge_"]):is([class^="numberBadge_"], [class*=" numberBadge_"]):not([style*="background-color" i]) {
+        color: CanvasText;
+        background-color: Canvas;
+        outline: 1px solid CanvasText;
+    }
+}
+
+/* dms-button.css */
+body {
+    --dms-icon-svg-url: url('https://refact0r.github.io/midnight-discord/assets/Font_Awesome_5_solid_moon.svg'); /* icon svg url. MUST BE A SVG. */
+    --dms-icon-svg-size: 90%; /* size of the svg (css mask-size property) */
+    --dms-icon-color-before: var(--icon-subtle); /* normal icon color */
+    --dms-icon-color-after: var(--white); /* icon color when button is hovered/selected */
+    --dms-background-image-url: url(''); /* url of the background image */
+    --dms-background-image-size: cover; /* size of the background image (css background-size property) */
+    --dms-background-color: linear-gradient(70deg, var(--blue-2), var(--purple-2), var(--red-2)); /* fixed color/gradient (css background property) */
+}
+
+@property --custom-dms-icon {
+    syntax: 'off | hide | custom';
+    inherits: false;
+    initial-value: custom;
+}
+
+@container body style(--custom-dms-icon: off) {
+    .wrapper_JJ-hgR[data-list-item-id='guildsnav___home'] > .childWrapper_JJ-hgR {
+        color: var(--dms-icon-color-before);
+    }
+    .wrapper_JJ-hgR[data-list-item-id='guildsnav___home']:hover > .childWrapper_JJ-hgR,
+    .wrapper_JJ-hgR[data-list-item-id='guildsnav___home'].selected_JJ-hgR > .childWrapper_JJ-hgR {
+        color: var(--dms-icon-color-after);
+    }
+}
+
+@container body style(--custom-dms-icon: custom) {
+    .wrapper_JJ-hgR[data-list-item-id='guildsnav___home'] > .childWrapper_JJ-hgR > svg {
+        display: none;
+    }
+    .wrapper_JJ-hgR[data-list-item-id='guildsnav___home'] > .childWrapper_JJ-hgR::before {
+        content: '';
+        display: block;
+        position: absolute;
+        width: 65%;
+        height: 65%;
+        background: var(--dms-icon-color-before);
+        mask-image: var(--dms-icon-svg-url);
+        mask-size: var(--dms-icon-svg-size);
+        mask-position: center;
+        mask-repeat: no-repeat;
+        transition: background-color 0.15s ease-out;
+    }
+    .wrapper_JJ-hgR[data-list-item-id='guildsnav___home']:hover > .childWrapper_JJ-hgR::before {
+        transform: rotate(0deg) scale(1);
+    }
+    .wrapper_JJ-hgR[data-list-item-id='guildsnav___home']:hover > .childWrapper_JJ-hgR::before,
+    .wrapper_JJ-hgR[data-list-item-id='guildsnav___home'].selected_JJ-hgR > .childWrapper_JJ-hgR::before {
+        background: var(--dms-icon-color-after);
+        transform: rotate(-360deg) scale(0.8);
+    }
+
+    @container body style(--animations: on) {
+        .wrapper_JJ-hgR[data-list-item-id='guildsnav___home'] .childWrapper_JJ-hgR::before {
+            transition:
+                background-color 0.15s ease-out,
+                transform var(--dms-icon-svg-transition);
+        }
+    }
+}
+
+@container body style(--custom-dms-icon: hide) {
+    .wrapper_JJ-hgR[data-list-item-id='guildsnav___home'] > .childWrapper_JJ-hgR > svg {
+        display: none;
+    }
+}
+
+@property --custom-dms-background {
+    syntax: 'off | image | color';
+    inherits: false;
+    initial-value: off;
+}
+
+@container body style(--custom-dms-background: image) {
+    .wrapper_JJ-hgR[data-list-item-id='guildsnav___home'] > .childWrapper_JJ-hgR {
+        background-image: var(--dms-background-image-url);
+        background-color: transparent !important;
+        background-size: var(--dms-background-image-size);
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+}
+
+@container body style(--custom-dms-background: color) {
+    .wrapper_JJ-hgR[data-list-item-id='guildsnav___home'] > .childWrapper_JJ-hgR {
+        background: var(--dms-background-color);
+    }
+}
+
+/* top-bar.css */
+body {
+    --top-bar-height: 32px;
+    --custom-app-top-bar-height: var(--top-bar-height);
+}
+.refresh-title-bar-small {
+    --custom-app-top-bar-height: var(--top-bar-height);
+}
+
+.platform-osx .wrapper_5dqHTG {
+    margin-top: max(0px, calc(36px - var(--top-bar-height)));
+}
+
+/* Calculate and apply channel header height */
+#app-mount {
+    --custom-channel-header-height: calc(var(--guildbar-avatar-size) + var(--space-xs) + var(--border-thickness) * 2);
+
+    /* Outer container */
+    .subtitleContainer_z_gUBg {
+        height: var(--custom-channel-header-height);
+
+        /* Inner container fixes */
+        .title_z_gUBg.container_ybUK7Z {
+            height: auto;
+
+            .followButton_z_gUBg {
+                padding-top: 0;
+                padding-bottom: 0;
+            }
+        }
+    }
+}
+
+@property --top-bar-button-position {
+    syntax: 'off | hide | titlebar';
+    inherits: false;
+    initial-value: titlebar;
+}
+
+@container body style(--top-bar-button-position: hide) {
+    .bar_3zSH5d .backForwardButtons_nS9Yqn /* page seek arrows */,
+    .title_3zSH5d /* top bar title */,
+    .trailing_3zSH5d /* top bar buttons */ {
+        opacity: 0;
+        pointer-events: none;
+    }
+}
+
+@container body style(--top-bar-button-position: titlebar) {
+    /* Hide top bar elements */
+    .bar_3zSH5d .backForwardButtons_nS9Yqn {
+        opacity: 0;
+        pointer-events: none;
+    }
+    .title_3zSH5d,
+    .trailing_3zSH5d > a[href='https://support.discord.com'] {
+        display: none;
+    }
+
+    .trailing_3zSH5d {
+        position: absolute;
+        top: calc(var(--top-bar-height) + 8px + var(--border-thickness));
+        right: calc(var(--gap) + var(--border-thickness));
+        gap: var(--space-xs);
+        z-index: 1000;
+        padding-right: var(--space-xs);
+        height: 32px;
+        transition:
+            transform 0.2s ease-in-out,
+            opacity 0.2s ease-in-out;
+    }
+    .popout_9Aa-7R .trailing_3zSH5d {
+        z-index: 1100;
+    }
+
+    /* Fix window controls overlapping certain modals */
+    #app-mount,
+    .modal__F9ieB {
+        --custom-viewport-padding: calc(var(--space-40) + var(--custom-app-top-bar-height) + var(--border-thickness));
+    }
+    .layerContainer_VVADeK .carouselModal_7QK1F9 {
+        margin-top: var(--custom-viewport-padding);
+    }
+    /* Move window controls when mod view is open */
+    #app-mount:has(> .appAsidePanelWrapper_YRXZu0 > div > .app_YRXZu0 .base_pog62O > .content_pog62O > .page_pog62O > div > :is(.guildSidebar_z_gUBg, .sidebarContainer_MLLsfk)) .trailing_3zSH5d {
+        right: calc(var(--gap) + var(--border-thickness) + 480px);
+    }
+    .page_pog62O div[style='width: 480px;'] {
+        min-width: 480px;
+    }
+    .winButtons_3zSH5d {
+        padding: 0;
+    }
+    .winButton_3zSH5d {
+        height: calc(var(--window-control-size) * 2);
+    }
+    .winButtons_3zSH5d::before {
+        height: 16px;
+        width: var(--space-xs);
+        box-sizing: border-box;
+        margin: 0;
+    }
+    .toolbar_ybUK7Z {
+        padding-right: var(--top-bar-right-margin);
+    }
+    /* Remove unused space when thread or VC chat is open */
+    .page_pog62O:has(> div > .chatLayerWrapper_FrbQJp) .chat_z_gUBg.threadSidebarOpen_z_gUBg .toolbar_ybUK7Z,
+    .video_hbKzX7.sidebarOpen_hbKzX7 .toolbar_ybUK7Z {
+        padding-right: 0;
+    }
+    .navBarContent_jHfUxk,
+    .headerBarContent_tSk_LE {
+        padding-right: var(--top-bar-right-margin);
+    }
+    .headerBar_Y0eJLL {
+        padding-right: calc(var(--top-bar-right-margin) + var(--space-sm));
+    }
+    .searchFloating_B1ffsk {
+        right: calc(var(--top-bar-right-margin) + var(--space-sm));
+    }
+    .inviteToolbar_zrUwGA {
+        padding-right: 0;
+    }
+    .chat_z_gUBg > .layerContainer_VVADeK {
+        z-index: 999;
+    }
+
+    /* Adjust top bar positioning when notice is present */
+    .base_pog62O:has(> :is(.notice_Q02kKo, .notice_6g5Jai)),
+    .base_pog62O:has(> #bd-notices > .bd-notice) {
+        > .bar_3zSH5d > .trailing_3zSH5d {
+            top: calc(var(--top-bar-height) + 8px + 40px + var(--gap) + var(--border-thickness));
+        }
+    }
+
+    /* Fix header icons and window controls overlap */
+    .base_pog62O {
+        /* Supports up to 6 buttons */
+        &:has(> .bar_3zSH5d > .trailing_3zSH5d > div:not(.winButtons_3zSH5d):nth-of-type(1)) {
+            --button-count: 1;
+        }
+        &:has(> .bar_3zSH5d > .trailing_3zSH5d > div:not(.winButtons_3zSH5d):nth-of-type(2)) {
+            --button-count: 2;
+        }
+        &:has(> .bar_3zSH5d > .trailing_3zSH5d > div:not(.winButtons_3zSH5d):nth-of-type(3)) {
+            --button-count: 3;
+        }
+        &:has(> .bar_3zSH5d > .trailing_3zSH5d > div:not(.winButtons_3zSH5d):nth-of-type(4)) {
+            --button-count: 4;
+        }
+        &:has(> .bar_3zSH5d > .trailing_3zSH5d > div:not(.winButtons_3zSH5d):nth-of-type(5)) {
+            --button-count: 5;
+        }
+        &:has(> .bar_3zSH5d > .trailing_3zSH5d > div:not(.winButtons_3zSH5d):nth-of-type(6)) {
+            --button-count: 6;
+        }
+
+        &:has(> .bar_3zSH5d > .trailing_3zSH5d > .winButtons_3zSH5d) {
+            --top-bar-right-margin: calc(32px * var(--button-count) + (var(--button-count) + 2) * var(--space-xs) + 6 * var(--window-control-size) + var(--window-controls-padding));
+        }
+
+        /* Apply fixed 32x32 size for titlebar icons */
+        .trailing_3zSH5d {
+            > div:not(.winButtons_3zSH5d),
+            div.clickable_fErCLM {
+                width: 32px !important;
+                height: 32px !important;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+
+                svg {
+                    width: 20px;
+                    height: 20px;
+                }
+            }
+        }
+    }
+    /* Mac / Vesktop users */
+    .base_pog62O {
+        --top-bar-right-margin: calc(32px * var(--button-count) + var(--button-count) * var(--space-xs));
+    }
+    /* VC popout */
+    .popout_9Aa-7R:has(> .titleBar_9Aa-7R) {
+        --top-bar-right-margin: calc((var(--window-control-size) * 6) + var(--window-controls-padding) + var(--space-xs));
+    }
+    /* Adjust top bar and settings modal in portrait mode */
+    @media screen and (max-width: 1080px) {
+        #app-mount:has(> .appAsidePanelWrapper_YRXZu0 > div > .contents_qZv3Qq > div > .layerContainer_VVADeK > .layer_C_WHpX [aria-labelledby^="heading"]) {
+            .modal__F9ieB {
+                padding-top: 0;
+            }
+
+            > .bar_3zSH5d .trailing_3zSH5d {
+                top: calc(8px + var(--border-thickness));
+            }
+
+            .contentHeader_3Rvb29 {
+                padding-right: calc(var(--gap) + var(--border-thickness) + var(--space-xs) * 2 + var(--window-controls-padding) + var(--window-control-size) * 6);
+            }
+        }
+    }
+
+    /* Hide trailing in VC wrapper */
+    .base_pog62O,
+    .popout_9Aa-7R {
+        &:has(:is(& > .content_pog62O > .page_pog62O .chat_z_gUBg, & > .content_9Aa-7R .root) > .video_hbKzX7:not(.sidebarOpen_hbKzX7) .callContainer_hbKzX7 > .root_rTsZa_.idle_rTsZa_)
+            .trailing_3zSH5d {
+            transform: translateY(-8px);
+            opacity: 0;
+
+            &:hover {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    }
+}
+
+@property --top-bar-title-position {
+    syntax: 'off | hide | left';
+    inherits: false;
+    initial-value: off;
+}
+
+@container body style(--top-bar-title-position: hide) {
+    .title_LnjVAX {
+        display: none;
+    }
+}
+
+@container body style(--top-bar-title-position: left) {
+    .title_3zSH5d {
+        padding-left: var(--gap);
+        justify-content: flex-start;
+    }
+    .title_LnjVAX {
+        gap: 4px;
+    }
+    /* Hide page seek arrows */
+    .bar_3zSH5d .backForwardButtons_nS9Yqn {
+        opacity: 0;
+        pointer-events: none;
+    }
+}
+
+@property --subtle-top-bar-title {
+    syntax: 'off | on';
+    inherits: false;
+    initial-value: off;
+}
+
+@container body style(--subtle-top-bar-title: on) {
+    .title_LnjVAX .icon_qqAqr1,
+    .title_LnjVAX > svg {
+        display: none;
+    }
+    .title_LnjVAX .text-sm\/medium_RAOoio {
+        line-height: 90%;
+        font-weight: 700;
+        color: var(--text-muted);
+    }
+}
+
+/* transparency-blur.css */
+@property --panel-blur {
+    syntax: 'off | on';
+    inherits: false;
+    initial-value: off;
+}
+
+@container body style(--panel-blur: on) {
+    #app-mount {
+        --panel-backdrop-filter: blur(var(--blur-amount));
+    }
+
+    .popover_DpHsW6.popover_DpHsW6 /* message hover quick action bar */,
+    .tooltip_3_v8qp /* tooltip class 1 */,
+    .contentWrapper_58b0l2 /* emoji/gif panel */,
+    .root__KoJTP /* modals like invite */,
+    .outer_P1YEjQ.user-profile-popout:not(.custom-theme-background) /* small profile popup */,
+    .autocomplete_rg6La1 /* autocomplete */,
+    .container_cbVzxY /* search suggestions */,
+    .messagesPopoutWrap_6bgemo /* inbox */,
+    .popout_j5xNzb /* channel hover popout */,
+    .bar_t1P8Sn /* channel list new unreads bar */,
+    .orbWalletContainer_hSuDqh /* orb wallet container */ {
+        background: var(--bg-floating);
+        backdrop-filter: var(--panel-backdrop-filter);
+    }
+
+    /* Tooltip class 2 */
+    .tooltipLayer_ZDdyhE > div {
+        border-radius: var(--radius-sm);
+        backdrop-filter: var(--panel-backdrop-filter);
+
+        .tooltip_ZDdyhE {
+            background: var(--bg-floating);
+        }
+    }
+
+    /* Context menus */
+    .menu_M3qk4j {
+        background: var(--bg-floating);
+
+        /* Fix menu positioning by applying pseudo element */
+        &::before {
+            --size: calc(100% - 1px);
+
+            content: '';
+            position: absolute;
+            width: var(--size);
+            height: var(--size);
+            border-radius: inherit;
+            backdrop-filter: var(--panel-backdrop-filter);
+            z-index: -1;
+        }
+    }
+    .submenuPaddingContainer_M3qk4j > .menu_M3qk4j::before {
+        width: calc(var(--size) - 16px);
+    }
+    .submenuPaddingContainer_nitlyF > .menu_M3qk4j::before {
+        width: calc(var(--size) - 24px);
+    }
+}
+
+@property --transparency-tweaks {
+    syntax: 'off | on';
+    inherits: false;
+    initial-value: off;
+}
+
+@container body style(--transparency-tweaks: on) {
+    .children_ybUK7Z:after {
+        display: none;
+    }
+    .chatGradient_8AE1Qq {
+        display: none;
+    }
+    .form_z_gUBg {
+        margin-top: 0;
+    }
+}
+
+@property --remove-bg-layer {
+    syntax: 'off | on';
+    inherits: false;
+    initial-value: off;
+}
+
+@container body style(--remove-bg-layer: on) {
+    .bg_Fd0FEH {
+        background: transparent !important;
+    }
+}
+
+/* user-panel.css */
+@property --small-user-panel {
+    syntax: 'off | on';
+    inherits: false;
+    initial-value: off;
+}
+
+@container body style(--small-user-panel: on) {
+    .panels_pog62O /* user panel */ {
+        right: 0;
+        left: unset;
+        width: calc(var(--custom-guild-sidebar-width) - var(--custom-guild-list-width));
+    }
+    .guilds_pog62O /* server list */ {
+        margin-bottom: 0;
+    }
+}
+
+/* Extra spacing for CallTimer plugin */
+.connection_9U6LUN:has(> .inner_9U6LUN .labelWrapper_4LJE6I > a .lineClamp1_MMUIw6 p) {
+    padding: calc(var(--custom-guild-list-padding) - var(--custom-panels-spacing) + 4px) 0;
+}
+
+/* window-controls.css */
+body {
+    --window-control-size: 14px;
+    --window-controls-padding: calc(var(--gap) - (var(--window-control-size) / 2) + 1px);
+}
+
+.winButtons_3zSH5d {
+    padding-right: var(--window-controls-padding);
+}
+
+@property --custom-window-controls {
+    syntax: 'off | on';
+    inherits: false;
+    initial-value: on;
+}
+
+@container body style(--custom-window-controls: on) {
+    .winButtons_3zSH5d {
+        gap: 0;
+    }
+    .winButton_3zSH5d > svg {
+        display: none;
+    }
+    .winButton_3zSH5d {
+        background: none !important;
+        width: calc(var(--window-control-size) * 2);
+        height: var(--custom-app-top-bar-height);
+    }
+    .winButton_3zSH5d::after {
+        display: block;
+        content: '';
+        height: var(--window-control-size);
+        width: var(--window-control-size);
+        border-radius: 50%;
+    }
+    .winButton_3zSH5d:hover::after {
+        filter: brightness(0.7);
+    }
+    .winButton_3zSH5d:active::after {
+        transform: scale(0.9);
+    }
+    .winButtonClose_3zSH5d::after {
+        background-color: var(--dnd) !important;
+    }
+    .winButtonMinMax_3zSH5d:nth-child(1)::after {
+        background-color: var(--idle) !important;
+    }
+    .winButtonMinMax_3zSH5d:nth-child(2)::after {
+        background-color: var(--online) !important;
+    }
+}
+
+@container body style(--custom-window-controls: off) and style(--top-bar-button-position: titlebar) {
+    .winButton_3zSH5d {
+        width: calc(var(--window-control-size) * 2);
+        height: calc(var(--window-control-size) * 2);
+    }
+    .winButtons_3zSH5d {
+        gap: 0;
+    }
+}
+
+
+
+body {
+    /* font options */
+    --font: 'figtree'; /* change to '' for default discord font */
+    --code-font: ''; /* change to '' for default discord font */
+    font-weight: 400; /* normal text font weight. DOES NOT AFFECT BOLD TEXT */
+
+    /* sizes */
+    --gap: 12px; /* spacing between panels */
+    --divider-thickness: 4px; /* thickness of unread messages divider and highlighted message borders */
+    --border-thickness: 1px; /* thickness of borders around main panels. DOES NOT AFFECT OTHER BORDERS */
+
+    /* animation/transition options */
+    --animations: on; /* off: disable animations/transitions, on: enable animations/transitions */
+    --list-item-transition: 0.2s ease; /* transition for list items */
+    --dms-icon-svg-transition: 0.4s ease; /* transition for the dms icon */
+    --border-hover-transition: 0.2s ease; /* transition for borders when hovered */
+
+    /* top bar options */
+    --top-bar-height: var(--gap); /* height of the top bar (discord default is 36px, old discord style is 24px, var(--gap) recommended if button position is set to titlebar) */
+    --top-bar-button-position: titlebar; /* off: default position, hide: hide buttons completely, titlebar: move inbox button to channel titlebar (will hide title) */
+    --top-bar-title-position: off; /* off: default centered position, hide: hide title completely, left: left align title (like old discord) */
+    --subtle-top-bar-title: off; /* off: default, on: hide the icon and use subtle text color (like old discord) */
+
+    /* window controls */
+    --custom-window-controls: on; /* off: default window controls, on: custom window controls */
+    --window-control-size: 14px; /* size of custom window controls */
+
+    /* dms button options */
+    --custom-dms-icon: custom; /* off: use default discord icon, hide: remove icon entirely, custom: use custom icon */
+    --dms-icon-svg-url: url('https://refact0r.github.io/midnight-discord/assets/Font_Awesome_5_solid_moon.svg'); /* icon svg url. MUST BE A SVG. */
+    --dms-icon-svg-size: 90%; /* size of the svg (css mask-size property) */
+    --dms-icon-color-before: var(--icon-subtle); /* normal icon color */
+    --dms-icon-color-after: var(--white); /* icon color when button is hovered/selected */
+    --custom-dms-background: off; /* off to disable, image to use a background image (must set url variable below), color to use a custom color/gradient */
+    --dms-background-image-url: url(''); /* url of the background image */
+    --dms-background-image-size: cover; /* size of the background image (css background-size property) */
+    --dms-background-color: linear-gradient(70deg, var(--blue-2), var(--purple-2), var(--red-2)); /* fixed color/gradient (css background property) */
+
+    /* background image options */
+    --background-image: off; /* off: no background image, on: enable background image (must set url variable below) */
+    --background-image-url: url(''); /* url of the background image */
+
+    /* transparency/blur options */
+    /* NOTE: TO USE TRANSPARENCY/BLUR, YOU MUST HAVE TRANSPARENT BG COLORS. FOR EXAMPLE: --bg-4: hsla(220, 15%, 10%, 0.7); */
+    --transparency-tweaks: off; /* off: no changes, on: remove some elements for better transparency */
+    --remove-bg-layer: off; /* off: no changes, on: remove the base --bg-3 layer for use with window transparency (WILL OVERRIDE BACKGROUND IMAGE) */
+    --panel-blur: off; /* off: no changes, on: blur the background of panels */
+    --blur-amount: 12px; /* amount of blur */
+    --bg-floating: var(--bg-3); /* set this to a more opaque color if floating panels look too transparent. only applies if panel blur is on  */
+
+    /* chatbar options */
+    --custom-chatbar: off; /* off: default chatbar, separated: chatbar separated from chat */
+    --chatbar-height: 47px; /* height of the chatbar (56px by default, 47px to align with user panel, 56px recommended for separated) */
+
+    /* other options */
+    --small-user-panel: on; /* off: default user panel, on: smaller user panel like in old discord */
+}
+
+/* color options */
+:root {
+    --colors: on; /* off: discord default colors, on: midnight custom colors */
+
+    /* text colors */
+    --text-0: var(--bg-4); /* text on colored elements */
+    --text-1: hsl(220, 45%, 95%); /* other normally white text */
+    --text-2: hsl(220, 25%, 70%); /* headings and important text */
+    --text-3: hsl(220, 23%, 73%); /* normal text */
+    --text-4: hsl(220, 18%, 69%); /* icon buttons and channels */
+    --text-5: hsl(220, 15%, 65%); /* muted channels/chats and timestamps */
+
+    /* background and dark colors */
+    --bg-1: hsla(220, 15%, 20%, 1); /* dark buttons when clicked */
+    --bg-2: hsla(220, 15%, 16%, 1); /* dark buttons */
+    --bg-3: hsla(220, 15%, 13%, 1); /* spacing, secondary elements */
+    --bg-4: hsla(220, 15%, 10%, 1); /* main background color */
+    --hover: hsla(221, 19%, 40%, 0.1); /* channels and buttons when hovered */
+    --active: hsla(220, 19%, 40%, 0.2); /* channels and buttons when clicked or selected */
+    --active-2: hsla(220, 19%, 40%, 0.3); /* extra state for transparent buttons */
+    --message-hover: hsla(220, 0%, 0%, 0.1); /* messages when hovered */
+
+    /* accent colors */
+    --accent-1: var(--blue-1); /* links and other accent text */
+    --accent-2: var(--blue-2); /* small accent elements */
+    --accent-3: var(--blue-3); /* accent buttons */
+    --accent-4: var(--blue-4); /* accent buttons when hovered */
+    --accent-5: var(--blue-5); /* accent buttons when clicked */
+    --accent-new: var(--accent-2); /* stuff that's normally red like mute/deafen buttons */
+    --mention: linear-gradient(to right, color-mix(in hsl, var(--accent-2), transparent 90%) 40%, transparent); /* background of messages that mention you */
+    --mention-hover: linear-gradient(to right, color-mix(in hsl, var(--accent-2), transparent 95%) 40%, transparent); /* background of messages that mention you when hovered */
+    --reply: linear-gradient(to right, color-mix(in hsl, var(--text-3), transparent 90%) 40%, transparent); /* background of messages that reply to you */
+    --reply-hover: linear-gradient(to right, color-mix(in hsl, var(--text-3), transparent 95%) 40%, transparent); /* background of messages that reply to you when hovered */
+
+    /* status indicator colors */
+    --online: var(--green-2); /* change to #40a258 for default */
+    --dnd: var(--red-2); /* change to #d83a41 for default */
+    --idle: var(--yellow-2); /* change to #cc954c for default */
+    --streaming: var(--purple-2); /* change to ##9147ff for default */
+    --offline: var(--text-4); /* change to #82838b for default offline color */
+
+    /* border colors */
+    --border-light: var(--hover); /* general light border color */
+    --border: var(--active); /* general normal border color */
+    --border-hover: var(--active); /* border color of panels when hovered */
+    --button-border: hsl(220, 0%, 100%, 0.1); /* neutral border color of buttons */
+
+    /* base colors */
+    --red-1: oklch(75% 0.12 0);
+    --red-2: oklch(70% 0.12 0);
+    --red-3: oklch(65% 0.12 0);
+    --red-4: oklch(60% 0.12 0);
+    --red-5: oklch(55% 0.12 0);
+
+    --green-1: oklch(75% 0.11 170);
+    --green-2: oklch(70% 0.11 170);
+    --green-3: oklch(65% 0.11 170);
+    --green-4: oklch(60% 0.11 170);
+    --green-5: oklch(55% 0.11 160);
+
+    --blue-1: oklch(75% 0.1 215);
+    --blue-2: oklch(70% 0.1 215);
+    --blue-3: oklch(65% 0.1 215);
+    --blue-4: oklch(60% 0.1 215);
+    --blue-5: oklch(55% 0.1 215);
+
+    --yellow-1: oklch(80% 0.11 90);
+    --yellow-2: oklch(75% 0.11 90);
+    --yellow-3: oklch(70% 0.11 90);
+    --yellow-4: oklch(65% 0.11 90);
+    --yellow-5: oklch(60% 0.11 90);
+
+    --purple-1: oklch(75% 0.11 310);
+    --purple-2: oklch(70% 0.11 310);
+    --purple-3: oklch(65% 0.11 310);
+    --purple-4: oklch(60% 0.11 310);
+    --purple-5: oklch(55% 0.11 310);
+}
+
+/* Keep keyboard focus visible and honour reduced motion. */
+#app-mount :where(button, a[href], input, select, textarea, [tabindex], [role="button"]):focus-visible {
+    outline: 2px solid var(--accent-1, Highlight);
+    outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+    #app-mount :where(button, a[href], input, select, textarea, [tabindex], [role="button"]):focus-visible {
+        outline-color: Highlight;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body {
+        --animations: off;
+    }
+
+    :where(button, a[href], input, select, textarea, [tabindex], [role="button"]) {
+        transition-duration: 0s !important;
+    }
+}

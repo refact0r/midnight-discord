@@ -14,7 +14,7 @@ a dark, customizable discord theme.
 
 ### vencord/betterdiscord (or any client that supports theme files)
 
-1. download the theme file, [`midnight.theme.css`](https://github.com/refact0r/midnight-discord/blob/master/themes/midnight.theme.css). (there should be a download button at the top right of the page)
+1. download the theme file, [`midnight.theme.css`](build/midnight.theme.css). This edition includes the theme CSS locally. (there should be a download button at the top right of the page)
 2. drag `midnight.theme.css` into your theme folder. (there should be a button to open the theme folder in theme settings)
 3. (optional) customize the theme by opening `midnight.theme.css` and editing the CSS variables within.
 
