@@ -1847,6 +1847,33 @@ body {
     }
 }
 
+/* BetterFriendList neutral counters in the Friends tabs. */
+:is([class^="tabBar_"], [class*=" tabBar_"])
+    :is([class^="badge_"], [class*=" badge_"]):is([class^="numberBadge_"], [class*=" numberBadge_"]):not([style*="background-color" i]) {
+    color: var(--text-1);
+    background-color: var(--bg-1);
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    block-size: 18px;
+    min-inline-size: 18px;
+    padding-inline: 4px;
+    border-radius: 999px;
+    flex: none;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (forced-colors: active) {
+    :is([class^="tabBar_"], [class*=" tabBar_"])
+        :is([class^="badge_"], [class*=" badge_"]):is([class^="numberBadge_"], [class*=" numberBadge_"]):not([style*="background-color" i]) {
+        color: CanvasText;
+        background-color: Canvas;
+        outline: 1px solid CanvasText;
+    }
+}
+
 /* dms-button.css */
 body {
     --dms-icon-svg-url: url('https://refact0r.github.io/midnight-discord/assets/Font_Awesome_5_solid_moon.svg'); /* icon svg url. MUST BE A SVG. */

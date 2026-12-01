@@ -80,9 +80,9 @@ body {
     --text-0: var(--bg-4); /* text on colored elements */
     --text-1: hsl(220, 45%, 95%); /* other normally white text */
     --text-2: hsl(220, 25%, 70%); /* headings and important text */
-    --text-3: hsl(220, 20%, 60%); /* normal text */
-    --text-4: hsl(220, 15%, 40%); /* icon buttons and channels */
-    --text-5: hsl(220, 15%, 25%); /* muted channels/chats and timestamps */
+    --text-3: hsl(220, 23%, 73%); /* normal text */
+    --text-4: hsl(220, 18%, 69%); /* icon buttons and channels */
+    --text-5: hsl(220, 15%, 65%); /* muted channels/chats and timestamps */
 
     /* background and dark colors */
     --bg-1: hsla(220, 15%, 20%, 1); /* dark buttons when clicked */
@@ -149,4 +149,26 @@ body {
     --purple-3: oklch(65% 0.11 310);
     --purple-4: oklch(60% 0.11 310);
     --purple-5: oklch(55% 0.11 310);
+}
+
+/* Keep keyboard focus visible and honour reduced motion. */
+#app-mount :where(button, a[href], input, select, textarea, [tabindex], [role="button"]):focus-visible {
+    outline: 2px solid var(--accent-1, Highlight);
+    outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+    #app-mount :where(button, a[href], input, select, textarea, [tabindex], [role="button"]):focus-visible {
+        outline-color: Highlight;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body {
+        --animations: off;
+    }
+
+    :where(button, a[href], input, select, textarea, [tabindex], [role="button"]) {
+        transition-duration: 0s !important;
+    }
 }
