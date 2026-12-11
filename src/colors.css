@@ -672,6 +672,20 @@
         background-color: var(--bg-2) !important;
     }
 
+    /* channel tabs: style them like channel list items */
+    .tab_ve0N80 {
+        color: var(--text-4);
+    }
+    .tab_ve0N80:hover {
+        color: var(--text-3);
+    }
+    .tabActive_ve0N80,
+    .tabActive_ve0N80:hover {
+        background-color: var(--active);
+        box-shadow: none;
+        color: var(--text-2);
+    }
+
     /* User settings searchbar */
     .fixedContent_cR4ic2 {
         &::after {
