@@ -999,7 +999,8 @@
         background: var(--bg-3);
     }
 
-    :is(div, span, code, a)::selection,
+    /* on the root only: ::selection is inherited, and matching it on every element slows each style recalc */
+    :root::selection,
     .highlight {
         background: var(--accent-3);
         color: var(--text-0);
@@ -1034,15 +1035,10 @@
             background-color: var(--accent-3) !important;
         }
 
-        /* Clicked state */
-        &:has(> svg:not([style='left: 1px;'])) {
-            &:has(rect:not([height='16'])) {
-                background-color: var(--accent-5) !important;
-            }
-
-            .thumb_9AraPt > svg path {
-                fill: var(--accent-2);
-            }
+        /* Clicked state: pressed while not off. Off is read from the switch's own style, not the thumb's:
+           an inline style test inside :has() is re-checked on every inline style change in the app */
+        &:not([style*='background-color: rgba(0, 0, 0,']):has(> .thumb_9AraPt > rect:not([height='16'])) {
+            background-color: var(--accent-5) !important;
         }
 
         .thumb_9AraPt > rect {
