@@ -2,7 +2,7 @@
 
 midnight for [sunbird](https://github.com/sunbird-tools/sunbird), the client mod for discord phoenix (discord's native desktop client). phoenix has no css, so this is a separate file written in sunbird's theme syntax, not built from `src/`.
 
-this is the working version for sunbird 0.8.2 and discord 2.0.100825. it has been checked on macos (apple silicon) only.
+this is the working version for sunbird 0.8.4 and discord 2.0.101321. it has been checked on macos (apple silicon) only.
 
 ## install
 

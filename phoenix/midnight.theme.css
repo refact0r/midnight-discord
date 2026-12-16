@@ -405,13 +405,19 @@
 /* The 72x16 fade Discord draws at the bottom of the rail; with the rail as a panel it shows as a dark strip under the panel's bottom border. */
 #rail-nav > div:nth-child(4) { display: none; }
 
-/* Channel sidebar. Discord runs it to the bottom under its floating user panel with a height of its own, and clips it to that slot. As an absolute box inside the slot it stops where the rail does, above the user panel (58px and the 12px gap). Its slot starts 73px in whatever the rail's width, so 5px more leaves the 12px gap. Its width is whatever the user dragged it to; `width: auto` lets `right` apply. */
-#sidebar-nav { position: absolute; top: 0; bottom: 70px; left: 5px; right: 0; width: auto; height: auto; }
+/* Channel sidebar. Discord runs its slot to the bottom under its floating user panel, and pads the list (#channels) by the panel's height, so the list ends above the panel in every state: idle, in a call, with a quest card. As an absolute box 15px up from the slot's bottom, the list ends 12px above the panel, level with the rail. Its slot starts 73px in whatever the rail's width, so 5px more leaves the 12px gap; the 12px to the chat comes off its right (a margin on the content area is laid out twice for two frames after a channel switch). Its width is whatever the user dragged it to; `width: auto` lets `right` apply. */
+#sidebar-nav { position: absolute; top: 0; bottom: 15px; left: 5px; right: 12px; width: auto; height: auto; }
 
 /* Discord's own frame around the channel list's slot: a border on its left and top, painted by #app-body itself, which would show in the gap. */
 #app-body > ::box { border-width: 0; }
 
-#sidebar-nav > #channels { padding-bottom: 0; }
+/* The panel is drawn in two halves, since the sidebar runs on below the list. The top half is an added box over the sidebar's upper half, behind the header, the banner and the top of the list; the bottom half is the list's own box, which covers the top half's open end and ends with the list. The sidebar keeps a transparent border, so the halves line up with its edges. */
+#sidebar-nav { background: transparent; border-color: transparent; }
+#sidebar-nav::before { content: ""; position: absolute; top: -1px; left: -1px; right: -1px; height: 50%; background: var(--midnight-bg-4); border: 1px solid var(--midnight-border); border-bottom-width: 0; border-radius: 16px; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+#sidebar-nav > #channels { margin-left: -1px; margin-right: -1px; }
+#sidebar-nav > #channels > div { background: var(--midnight-bg-4); border: 1px solid var(--midnight-border); border-top-width: 0; border-radius: 16px; border-top-left-radius: 0; border-top-right-radius: 0; }
+/* Discord pads the DM list 4px less than a server's, so it moves up by that; its top border takes the place of the line under the search bar it now covers. */
+#sidebar-nav > #channels > #dm-list-box { position: relative; top: -4px; border-top-width: 1px; }
 
 /* Server banner. Its three images (the banner, the blurred copy behind the header row, the shade over the top) are plain rectangles at the top of the sidebar panel; they get the panel's rounded top, 16 less the 1px border. */
 #sidebar-nav > ImageElement::image { border-top-left-radius: 15px; border-top-right-radius: 15px; }
@@ -419,14 +425,14 @@
 /* At the top of the list the header row is the fourth layer; this removes Discord's own light line along its top. */
 #sidebar-nav > div > div:nth-child(4) { border-top-width: 0; }
 
-/* User panel: under the rail and the channel list (Midnight with 'small user panel' off), placed by Discord inside the body's padding. Discord sizes it from the channel list too, but ends it 16px short of the list. So the panel is drawn by an added first child, which reaches 16px further and follows the list when it is resized, in place of the frame Discord outlines it with; the account row widens the same 16px. The panel keeps a border of its own, unseen: Discord sizes the rail's slot from it. */
-#user-panels { left: 0; bottom: 0; background: transparent; border: 1px solid transparent; }
-#user-panels::before { content: ""; position: absolute; inset: -1px -17px -1px -1px; background: var(--midnight-bg-4); border: 1px solid var(--midnight-border); border-radius: 16px; }
-#user-panels > div:nth-child(1) { display: none; }
-#user-panels > #account-row { margin-right: -16px; }
+/* User panel: under the rail and the channel list (Midnight with 'small user panel' off), placed by Discord 8px inside the body's padding, which `left` and `bottom` take back. Discord sizes it from the channel list too, but ends it 16px short of the list's slot, which is 12px wider than the list. So the panel is drawn by an added first child, which reaches 4px further and follows the list when it is resized, in place of the frame Discord outlines it with (the quest banner's wrapper, or on older builds an unnamed child); what it holds widens the same 4px, the quest banner's card too. The panel keeps a border of its own, unseen: Discord sizes the rail's slot from it. */
+#user-panels { left: -8px; bottom: -8px; background: transparent; border: 1px solid transparent; }
+#user-panels::before { content: ""; position: absolute; inset: -1px -5px -1px -1px; background: var(--midnight-bg-4); border: 1px solid var(--midnight-border); border-radius: 16px; }
+#user-panels > div:not(#account-row) { border-width: 0; }
+#user-panels > div, #user-panels > div[id]:not(#account-row) > div { margin-right: -4px; }
 
-/* Content area: the wrappers that painted one flat background become transparent, so the backdrop shows in the gaps and the inbox button is not painted over. The outer one stands 12px off the channel list. The inner one is the column holding the header and the chat row, which gets the 12px between them (the header's own slot is fixed at 49px, so a margin on the header does nothing). */
-#app-body > div > div:not([id]) { background: transparent; border-width: 0; margin-left: 12px; }
+/* Content area: the wrappers that painted one flat background become transparent, so the backdrop shows in the gaps and the inbox button is not painted over. The 12px between them and the channel list is taken off the list (`right` on #sidebar-nav): a margin here is laid out twice for two frames after each channel switch, and the chat jumped. The inner one is the column holding the header and the chat row, which gets the 12px between them (the header's own slot is fixed at 49px, so a margin on the header does nothing). */
+#app-body > div > div:not([id]) { background: transparent; border-width: 0; }
 #app-body > div > div:not([id]) > div:not([id]):nth-child(1) { background: transparent; gap: 12px; }
 
 /* The DM profile stands 12px off the chat. */
