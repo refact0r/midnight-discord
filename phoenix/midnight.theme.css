@@ -404,6 +404,8 @@
 
 /* The 72x16 fade Discord draws at the bottom of the rail; with the rail as a panel it shows as a dark strip under the panel's bottom border. */
 #rail-nav > div:nth-child(4) { display: none; }
+/* The layer the rail's scrollbar is drawn on covers all of #rail-nav, past the panel drawn on #rail; this keeps it inside the panel and clear of its corners. */
+#rail-nav > div:nth-child(3) { top: 16px; bottom: 28px; right: 3px; }
 
 /* Channel sidebar. Discord runs its slot to the bottom under its floating user panel, and pads the list (#channels) by the panel's height, so the list ends above the panel in every state: idle, in a call, with a quest card. As an absolute box 15px up from the slot's bottom, the list ends 12px above the panel, level with the rail. Its slot starts 73px in whatever the rail's width, so 5px more leaves the 12px gap; the 12px to the chat comes off its right (a margin on the content area is laid out twice for two frames after a channel switch). Its width is whatever the user dragged it to; `width: auto` lets `right` apply. */
 #sidebar-nav { position: absolute; top: 0; bottom: 15px; left: 5px; right: 12px; width: auto; height: auto; }
@@ -438,8 +440,8 @@
 /* The DM profile stands 12px off the chat. */
 #side-panel-dm-profile { margin-left: 12px; }
 
-/* The member list's slot already stands 12px off the chat, and Discord sizes the panel 12px past the window's padding, which cut off its right border. `width: auto` lets the margin take it back. */
-#member-list-aside { width: auto; margin-right: 12px; }
+/* The member list's slot stands 1px off the chat; 11px more makes the 12px gap, and `width: auto` keeps its right edge at the window's padding. */
+#member-list-aside { width: auto; margin-left: 11px; }
 
 /* The input's box is rendered by a component, which gives it no position: it is the container without an ID that is not the third child, the empty slot for the typing row. */
 /* Chat input: radius 12 (its fill already comes from the color theme). */
@@ -458,7 +460,7 @@
 
 /* New-messages bar: floating as in Midnight. Discord pins it to the top edge of the chat with only its bottom corners rounded, which pokes out of the chat panel's rounded top; here it sits 8px down with all four corners rounded. Midnight colors it accent-3, and the Mark As Read button darkens to accent-4 under the pointer. */
 #new-messages-bar-controls { top: 8px; }
-#new-messages-bar-frame { background: var(--midnight-accent-3); border-radius: 8px; }
+#new-messages-bar-controls::box { background: var(--midnight-accent-3); border-radius: 8px; }
 #mark-as-read:hover { background: var(--midnight-accent-4); }
 
 /* The theme's `white` is dark (it sits on accent fills, such as the home button's logo). The server name over a banner uses it too and has to stay light. */
