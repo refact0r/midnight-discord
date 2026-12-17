@@ -365,36 +365,21 @@
 #friends-active-now,
 #dm-profile-aside,
 #channel-header,
-#friends-header,
-#title-bar #inbox {
+#friends-header {
   background: var(--midnight-bg-4);
   border: 1px solid var(--midnight-border);
   border-radius: 16px;
 }
 
-/* Empty the title bar (title, back/forward, help), as Midnight does. The inbox button stays and becomes the right end of the channel header: the header panel stops 49px short and has no right border or right corners, and the inbox button is a 49px panel with no left border or left corners, placed exactly there. (It cannot simply sit on top of a full-width header: the title bar is painted before the header, so the header would cover it.) */
-#title-bar > div:nth-child(2), #title-bar > div:nth-child(3), #title-bar > div:nth-child(4) > div:nth-child(3) { display: none; }
-#title-bar > div:nth-child(4) { top: 100%; margin-top: -20px; right: 12px; height: 49px; }
-#title-bar #inbox {
-  border-left-width: 0;
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
-  width: 49px;
-  height: 49px;
-}
-#channel-header, #friends-header {
-  border-right-width: 0;
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
-  margin-right: 49px;
-}
+/* Discord's top bar stays (Windows puts its window buttons in it), on the backdrop. */
+#title-bar { background: transparent; border-width: 0; }
 
-/* 12px around everything and between the rail, the channel list and the content, which are one row. The title bar's 32px slot cannot be resized, so the body is pulled up under it to leave a 12px strip. */
-#app-body { padding-left: 12px; padding-right: 12px; padding-bottom: 12px; margin-top: -20px; }
+/* 12px around everything and between the rail, the channel list and the content, which are one row; the top bar is the space above them. Discord starts the channel list's slot 1px below the row and clips the list to it, so the rail and the content start 1px down too. */
+#app-body { padding-left: 12px; padding-right: 12px; padding-bottom: 12px; }
 
-/* Server rail. Its slot ends 60px above the window bottom (Discord leaves room for the user panel) and cannot be made taller, so the panel is drawn on the inner element and stops 12px above the user panel. 24px at the top keeps the first icon clear of the traffic lights. */
-#rail-nav { padding-bottom: 12px; }
-#rail-nav > #rail { padding-top: 24px; }
+/* Server rail. Discord sizes its slot from the window's height, not the body's, so it runs on behind the user panel and cannot be resized; the panel is drawn on the inner element and its padding ends it level with the channel list, 12px above the user panel. Its first icon stands 12px off the top, as off the sides. */
+#rail-nav { padding-top: 1px; padding-bottom: 32.25px; }
+#rail-nav > #rail { padding-top: 12px; }
 
 /* Its icons stand 12px off the panel's sides, as on the web. Discord lays every row out 72px wide from the inside of the panel's left border, so the rows are 64px (the icon's 40 and 12 twice) and the panel is those and its borders. `max-width` leaves the short divider alone. Discord starts an open folder's servers 12px left of its 48px box; here they start 8px left of it. */
 #rail-nav { width: 66px; }
@@ -405,10 +390,10 @@
 /* The 72x16 fade Discord draws at the bottom of the rail; with the rail as a panel it shows as a dark strip under the panel's bottom border. */
 #rail-nav > div:nth-child(4) { display: none; }
 /* The layer the rail's scrollbar is drawn on covers all of #rail-nav, past the panel drawn on #rail; this keeps it inside the panel and clear of its corners. */
-#rail-nav > div:nth-child(3) { top: 16px; bottom: 28px; right: 3px; }
+#rail-nav > div:nth-child(3) { top: 16px; bottom: 48px; right: 3px; }
 
 /* Channel sidebar. Discord runs its slot to the bottom under its floating user panel, and pads the list (#channels) by the panel's height, so the list ends above the panel in every state: idle, in a call, with a quest card. As an absolute box 15px up from the slot's bottom, the list ends 12px above the panel, level with the rail. Its slot starts 73px in whatever the rail's width, so 5px more leaves the 12px gap; the 12px to the chat comes off its right (a margin on the content area is laid out twice for two frames after a channel switch). Its width is whatever the user dragged it to; `width: auto` lets `right` apply. */
-#sidebar-nav { position: absolute; top: 0; bottom: 15px; left: 5px; right: 12px; width: auto; height: auto; }
+#sidebar-nav { position: absolute; top: 0; bottom: 15.25px; left: 5px; right: 12px; width: auto; height: auto; }
 
 /* Discord's own frame around the channel list's slot: a border on its left and top, painted by #app-body itself, which would show in the gap. */
 #app-body > ::box { border-width: 0; }
@@ -433,8 +418,8 @@
 #user-panels > div:not(#account-row) { border-width: 0; }
 #user-panels > div, #user-panels > div[id]:not(#account-row) > div { margin-right: -4px; }
 
-/* Content area: the wrappers that painted one flat background become transparent, so the backdrop shows in the gaps and the inbox button is not painted over. The 12px between them and the channel list is taken off the list (`right` on #sidebar-nav): a margin here is laid out twice for two frames after each channel switch, and the chat jumped. The inner one is the column holding the header and the chat row, which gets the 12px between them (the header's own slot is fixed at 49px, so a margin on the header does nothing). */
-#app-body > div > div:not([id]) { background: transparent; border-width: 0; }
+/* Content area: the wrappers that painted one flat background become transparent, so the backdrop shows in the gaps. The 12px between them and the channel list is taken off the list (`right` on #sidebar-nav): a margin here is laid out twice for two frames after each channel switch, and the chat jumped. The inner one is the column holding the header and the chat row, which gets the 12px between them (the header's own slot is fixed at 49px, so a margin on the header does nothing). */
+#app-body > div > div:not([id]) { background: transparent; border-width: 0; margin-top: 1px; }
 #app-body > div > div:not([id]) > div:not([id]):nth-child(1) { background: transparent; gap: 12px; }
 
 /* The DM profile stands 12px off the chat. */
@@ -447,10 +432,8 @@
 /* Chat input: radius 12 (its fill already comes from the color theme). */
 #composer-area > div:not([id]):not(:nth-child(3)), #composer-area > div:not([id]):not(:nth-child(3)) > div:nth-child(2) { border-radius: 12px; }
 
-/* Friends page: header, people column and Active Now as panels. The page's own fills become transparent so the backdrop shows in the gaps and the inbox button at the end of the header is not painted over. */
+/* Friends page: header, people column and Active Now as panels. The page's own fills become transparent so the backdrop shows in the gaps. */
 #friends-main, #friends-main > div:nth-child(2) { background: transparent; }
-/* The Friends page brings 12px of its own on top of the content column's margin; this takes it back, and `width: auto` keeps its right edge at the inbox's. */
-#friends-main { margin-left: -12px; width: auto; }
 #friends-header { height: 49px; margin-bottom: 12px; }
 #friends-active-now { margin-left: 12px; }
 
