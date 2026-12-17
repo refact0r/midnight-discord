@@ -459,6 +459,9 @@
 #member-app-tag svg, #dm-official svg { color: var(--midnight-text-0); }
 
 /* New-messages bar: floating as in Midnight. Discord pins it to the top edge of the chat with only its bottom corners rounded, which pokes out of the chat panel's rounded top; here it sits 8px down with all four corners rounded. Midnight colors it accent-3, and the Mark As Read button darkens to accent-4 under the pointer. */
+/* The banner over the server a newcomer must finish joining ("You must complete a few more steps…"): a panel with the 12px gap under it. Its container has no place or ID, so the rule names the component that renders it. */
+PendingGuildMemberNotice > div { border: 1px solid var(--midnight-border); border-radius: 16px; margin-bottom: 12px; }
+
 #new-messages-bar-controls { top: 8px; }
 #new-messages-bar-controls::box { background: var(--midnight-accent-3); border-radius: 8px; }
 #mark-as-read:hover { background: var(--midnight-accent-4); }
