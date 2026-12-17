@@ -6,6 +6,11 @@ body {
     --custom-app-top-bar-height: var(--top-bar-height);
 }
 
+/* Channel tabs live in the top bar, so it has to fit them while they're shown */
+body:has(.tabBar_lg7KTV) {
+    --top-bar-height: var(--tab-bar-height, 40px);
+}
+
 .platform-osx .wrapper_5dqHTG {
     margin-top: max(0px, calc(36px - var(--top-bar-height)));
 }
@@ -45,6 +50,37 @@ body {
     }
 }
 
+/* Channel tabs: drop the invisible seek arrows and line the tabs up with the channel list */
+@container body style(--top-bar-button-position: titlebar) or style(--top-bar-button-position: hide) {
+    .bar_3zSH5d .backForwardButtons_nS9Yqn:has(+ .tabBar_lg7KTV) {
+        display: none;
+    }
+    html:not(.platform-osx) .bar_3zSH5d .tabBar_lg7KTV {
+        margin-inline-start: calc(var(--custom-guild-list-width) + var(--gap) * 2);
+    }
+    .bar_3zSH5d .tabBar_lg7KTV {
+        background: none;
+    }
+    /* Buttons next to the tabs span the bar's full height, so they're centred in it */
+    .bar_3zSH5d .leadingGrow_3zSH5d + .trailing_3zSH5d {
+        height: auto;
+    }
+    /* Tabs fill the bar, leaving half a gap above and below */
+    .bar_3zSH5d .tab_ve0N80 {
+        height: calc(var(--top-bar-height) - var(--gap));
+    }
+    /* Server list fills the empty corner next to the tabs, its top lined up with theirs */
+    html:not(.platform-osx) .base_pog62O:has(> .bar_3zSH5d .tabBar_lg7KTV) {
+        .sidebar_pog62O {
+            overflow: clip visible;
+        }
+        .guilds_pog62O {
+            z-index: 2;
+            margin-top: calc(var(--gap) / 2 - var(--top-bar-height));
+        }
+    }
+}
+
 @container body style(--top-bar-button-position: titlebar) {
     /* Hide top bar elements */
     .bar_3zSH5d .backForwardButtons_nS9Yqn {
@@ -56,7 +92,8 @@ body {
         display: none;
     }
 
-    .trailing_3zSH5d {
+    /* While channel tabs are shown, the buttons stay in the top bar next to them, as in discord */
+    .trailing_3zSH5d:not(.leadingGrow_3zSH5d + *) {
         position: absolute;
         top: calc(var(--top-bar-height) + 8px + var(--border-thickness));
         right: calc(var(--gap) + var(--border-thickness));
@@ -81,7 +118,7 @@ body {
         margin-top: var(--custom-viewport-padding);
     }
     /* Move window controls when mod view is open */
-    #app-mount:has(> .appAsidePanelWrapper_YRXZu0 > div > .app_YRXZu0 .base_pog62O > .content_pog62O > .page_pog62O > div > :is(.guildSidebar_z_gUBg, .sidebarContainer_MLLsfk)) .trailing_3zSH5d {
+    #app-mount:has(> .appAsidePanelWrapper_YRXZu0 > div > .app_YRXZu0 .base_pog62O > .content_pog62O > .page_pog62O > div > :is(.guildSidebar_z_gUBg, .sidebarContainer_MLLsfk)) .trailing_3zSH5d:not(.leadingGrow_3zSH5d + *) {
         right: calc(var(--gap) + var(--border-thickness) + 480px);
     }
     .page_pog62O div[style='width: 480px;'] {
@@ -127,7 +164,7 @@ body {
     /* Adjust top bar positioning when notice is present */
     .base_pog62O:has(> :is(.notice_Q02kKo, .notice_6g5Jai)),
     .base_pog62O:has(> #bd-notices > .bd-notice) {
-        > .bar_3zSH5d > .trailing_3zSH5d {
+        > .bar_3zSH5d > .trailing_3zSH5d:not(.leadingGrow_3zSH5d + *) {
             top: calc(var(--top-bar-height) + 8px + 40px + var(--gap) + var(--border-thickness));
         }
     }
@@ -156,6 +193,10 @@ body {
 
         &:has(> .bar_3zSH5d > .trailing_3zSH5d > .winButtons_3zSH5d) {
             --top-bar-right-margin: calc(32px * var(--button-count) + (var(--button-count) + 2) * var(--space-xs) + 6 * var(--window-control-size) + var(--window-controls-padding));
+        }
+        /* The buttons stay in the top bar while channel tabs are shown, so headers keep their space */
+        &:has(> .bar_3zSH5d > .leading_3zSH5d > .tabBar_lg7KTV) {
+            --top-bar-right-margin: 0px;
         }
 
         /* Apply fixed 32x32 size for titlebar icons */
@@ -190,7 +231,7 @@ body {
                 padding-top: 0;
             }
 
-            > .bar_3zSH5d .trailing_3zSH5d {
+            > .bar_3zSH5d .trailing_3zSH5d:not(.leadingGrow_3zSH5d + *) {
                 top: calc(8px + var(--border-thickness));
             }
 
@@ -204,7 +245,7 @@ body {
     .base_pog62O,
     .popout_9Aa-7R {
         &:has(:is(& > .content_pog62O > .page_pog62O .chat_z_gUBg, & > .content_9Aa-7R .root) > .video_hbKzX7:not(.sidebarOpen_hbKzX7) .callContainer_hbKzX7 > .root_rTsZa_.idle_rTsZa_)
-            .trailing_3zSH5d {
+            .trailing_3zSH5d:not(.leadingGrow_3zSH5d + *) {
             transform: translateY(-8px);
             opacity: 0;
 
