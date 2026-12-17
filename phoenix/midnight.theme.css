@@ -190,7 +190,7 @@
   --icon-feedback-critical: #ec8dab;
   --icon-feedback-info: #58bed5;
   --icon-feedback-positive: #5bc4a3;
-  --icon-feedback-warning: #d9bb66;
+  --icon-feedback-warning: var(--param-accent_2);
   --icon-link: var(--param-text_4);
   --icon-muted: var(--param-text_4);
   --icon-status-dnd: #da7d9b;
@@ -226,6 +226,8 @@
   --message-background-hover: #0000001a;
   --message-highlight-background-default: var(--param-accent_2)29;
   --message-highlight-background-hover: var(--param-accent_2)1f;
+  --message-mentioned-background-default: var(--param-accent_2)19;
+  --message-mentioned-background-hover: var(--param-accent_2)0d;
   --mobile-legacy-button-secondary-border-default: var(--param-accent_2);
   --mobile-voice-message-recording-lock-background-active: var(--param-accent_2);
   --modal-background: var(--param-bg_4);
