@@ -361,6 +361,7 @@
 #sidebar-nav,
 #chat-pane,
 #forum-page,
+#thread-header,
 #member-list-aside,
 #friends-tab-panel,
 #friends-active-now,
@@ -437,6 +438,9 @@
 #member-list-aside { width: auto; margin-left: 11px; }
 /* The forum sits lower than the chat by the content's top margin; placed in its slot, it starts 12px under the header and keeps its bottom. */
 #forum-page { position: absolute; top: -1px; bottom: 0; left: 0; right: 0; width: auto; height: auto; }
+/* A thread or forum post open beside the chat: its header and chat become two panels with the 12px gap, like the channel's; the pane's own fill would show in the gap. Its slot (no ID) paints the panel color and stands 1px inside the content's edges, and 9px off the forum; without its padding and with 4px on the left, the panels line up with the rest. */
+#app-body > div > div > div > div:not([id]) > div:not([id]):nth-child(2) { background: transparent; padding: 0 0 0 4px; border-width: 0; }
+#thread-pane { gap: 12px; background: transparent; }
 
 /* The input's box is rendered by a component, which gives it no position: it is the container without an ID that is not the third child, the empty slot for the typing row. */
 /* Chat input: radius 12 (its fill already comes from the color theme). */
