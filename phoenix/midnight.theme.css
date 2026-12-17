@@ -360,6 +360,7 @@
 #rail-nav > #rail,
 #sidebar-nav,
 #chat-pane,
+#forum-page,
 #member-list-aside,
 #friends-tab-panel,
 #friends-active-now,
@@ -408,6 +409,13 @@
 
 /* Server banner. Its three images (the banner, the blurred copy behind the header row, the shade over the top) are plain rectangles at the top of the sidebar panel; they get the panel's rounded top, 16 less the 1px border. */
 #sidebar-nav > ImageElement::image { border-top-left-radius: 15px; border-top-right-radius: 15px; }
+/* Discord sizes the header strip's two pictures from the width the list was dragged to, not from the panel, so they run 12px past it into the gap; the sidebar clips them at its sides. Clipped, their top right corner is square: a ring in the backdrop's color covers what lies outside the panel's curve, and the panel's right border, which they cover, is drawn again below the curve, on the panel's color since the border's is translucent. The header row starts 2px under the panel's top edge. */
+#sidebar-nav { overflow-x: hidden; }
+#guild-header-row::before { content: ""; position: absolute; top: -10px; right: -9px; width: 40px; height: 40px; border-width: 8px 8px 0 0; border-color: var(--midnight-bg-3); border-top-right-radius: 24px; }
+#guild-header-row::after { content: ""; position: absolute; top: 14px; bottom: 0; right: -1px; width: 1px; background: var(--midnight-bg-4); border-width: 0 1px 0 0; border-color: var(--midnight-border); }
+/* The full banner sits under the list, whose box hid it. The list's box is now drawn only from its middle down, where the top half's box ends further down, so the halves still meet. */
+#channel-list-drop { background: transparent; border-color: transparent; }
+#channel-list-drop::before { content: ""; position: absolute; top: 50%; bottom: -1px; left: -1px; right: -1px; background: var(--midnight-bg-4); border: 1px solid var(--midnight-border); border-top-width: 0; border-radius: 16px; border-top-left-radius: 0; border-top-right-radius: 0; }
 
 /* At the top of the list the header row is the fourth layer; this removes Discord's own light line along its top. */
 #sidebar-nav > div > div:nth-child(4) { border-top-width: 0; }
@@ -427,6 +435,8 @@
 
 /* The member list's slot stands 1px off the chat; 11px more makes the 12px gap, and `width: auto` keeps its right edge at the window's padding. */
 #member-list-aside { width: auto; margin-left: 11px; }
+/* The forum sits lower than the chat by the content's top margin; placed in its slot, it starts 12px under the header and keeps its bottom. */
+#forum-page { position: absolute; top: -1px; bottom: 0; left: 0; right: 0; width: auto; height: auto; }
 
 /* The input's box is rendered by a component, which gives it no position: it is the container without an ID that is not the third child, the empty slot for the typing row. */
 /* Chat input: radius 12 (its fill already comes from the color theme). */
