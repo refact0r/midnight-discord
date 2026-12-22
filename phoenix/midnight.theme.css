@@ -369,7 +369,7 @@
 #friends-active-now,
 #dm-profile-aside,
 #channel-header,
-#friends-header {
+#friends-main > #el {
   background: var(--midnight-bg-4);
   border: 1px solid var(--midnight-border);
   border-radius: 16px;
@@ -450,7 +450,8 @@
 
 /* Friends page: header, people column and Active Now as panels. The page's own fills become transparent so the backdrop shows in the gaps. */
 #friends-main, #friends-main > div:nth-child(2) { background: transparent; }
-#friends-header { height: 49px; margin-bottom: 12px; }
+/* `el` is the header: its only ID since 2.0.101652. It takes no margin. */
+#friends-main { gap: 12px; }
 #friends-active-now { margin-left: 12px; }
 
 /* APP tag in the member list and OFFICIAL tag in the DM list: accent instead of blurple, dark text and check mark. */
@@ -458,8 +459,9 @@
 #member-app-tag svg, #dm-official svg { color: var(--midnight-text-0); }
 
 /* New-messages bar: floating as in Midnight. Discord pins it to the top edge of the chat with only its bottom corners rounded, which pokes out of the chat panel's rounded top; here it sits 8px down with all four corners rounded. Midnight colors it accent-3, and the Mark As Read button darkens to accent-4 under the pointer. */
-/* The banner over the server a newcomer must finish joining ("You must complete a few more steps…"): a panel with the 12px gap under it, its left edge in line with the channel list's (which stands that far into its slot). Its container has no place or ID, so the rule names the component that renders it. */
-PendingGuildMemberNotice > div { border: 1px solid var(--midnight-border); border-radius: 16px; margin-bottom: 12px; margin-left: 5.5px; width: auto; flex-shrink: 1; min-width: 0; }
+/* The banner over the server a newcomer must finish joining ("You must complete a few more steps…"): a panel with the 12px gap under it, its left edge in line with the channel list's (which stands that far into its slot). Since 2.0.101652 its only ID is `el`, in a slot of fixed height that ignores its margins, so it is stretched inside the slot, and the gap is on the box that stacks the slot over the page, which starts 1px down itself. */
+#app-body > * > #el { border: 1px solid var(--midnight-border); border-radius: 16px; position: absolute; inset: 0 0 0 5.5px; width: auto; height: auto; }
+#app-body > node { row-gap: 11px; }
 
 #new-messages-bar-controls { top: 8px; }
 #new-messages-bar-controls::box { background: var(--midnight-accent-3); border-radius: 8px; }
