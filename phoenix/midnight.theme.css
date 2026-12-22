@@ -358,7 +358,7 @@
 /* Window backdrop. Midnight's backdrop (bg-3) is lighter than its panels (bg-4). */
 #workspace { background: var(--midnight-bg-3); }
 
-/* The panel look: every region is its own rounded, outlined panel on the backdrop. */
+/* The panel look: every region is its own rounded, outlined panel on the backdrop. Discord clips what is inside to the rounded corners only when both axes clip. */
 #rail-nav > #rail,
 #sidebar-nav,
 #chat-pane,
@@ -373,6 +373,7 @@
   background: var(--midnight-bg-4);
   border: 1px solid var(--midnight-border);
   border-radius: 16px;
+  overflow: clip;
 }
 
 /* Discord's top bar stays (Windows puts its window buttons in it), on the backdrop. */
@@ -406,15 +407,11 @@
 #sidebar-nav { background: transparent; border-color: transparent; }
 #sidebar-nav::before { content: ""; position: absolute; top: -1px; left: -1px; right: -1px; height: 50%; background: var(--midnight-bg-4); border: 1px solid var(--midnight-border); border-bottom-width: 0; border-radius: 16px; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 #sidebar-nav > #channels { margin-left: -1px; margin-right: -1px; }
-#sidebar-nav > #channels > div { background: var(--midnight-bg-4); border: 1px solid var(--midnight-border); border-top-width: 0; border-radius: 16px; border-top-left-radius: 0; border-top-right-radius: 0; }
+#sidebar-nav > #channels > div { background: var(--midnight-bg-4); border: 1px solid var(--midnight-border); border-top-width: 0; border-radius: 16px; border-top-left-radius: 0; border-top-right-radius: 0; overflow: clip; }
 /* Discord pads the DM list 4px less than a server's, so it moves up by that; its top border takes the place of the line under the search bar it now covers. */
 #sidebar-nav > #channels > #dm-list-box { position: relative; top: -4px; border-top-width: 1px; }
 
-/* Server banner. Its three images (the banner, the blurred copy behind the header row, the shade over the top) are plain rectangles at the top of the sidebar panel; they get the panel's rounded top, 16 less the 1px border. */
-#sidebar-nav > ImageElement::image { border-top-left-radius: 15px; border-top-right-radius: 15px; }
-/* Discord sizes the header strip's two pictures from the width the list was dragged to, not from the panel, so they run 12px past it into the gap; the sidebar clips them at its sides. Clipped, their top right corner is square: a ring in the backdrop's color covers what lies outside the panel's curve, and the panel's right border, which they cover, is drawn again below the curve, on the panel's color since the border's is translucent. The header row starts 2px under the panel's top edge. */
-#sidebar-nav { overflow-x: hidden; }
-#guild-header-row::before { content: ""; position: absolute; top: -10px; right: -9px; width: 40px; height: 40px; border-width: 8px 8px 0 0; border-color: var(--midnight-bg-3); border-top-right-radius: 24px; }
+/* Server banner. Discord sizes the two pictures behind the header row (a blurred copy of the banner, a shade) from the width the list was dragged to, so they cover the panel's right border: it is drawn again below the curve, on the panel's color since the border's is translucent. */
 #guild-header-row::after { content: ""; position: absolute; top: 14px; bottom: 0; right: -1px; width: 1px; background: var(--midnight-bg-4); border-width: 0 1px 0 0; border-color: var(--midnight-border); }
 /* The full banner sits under the list, whose box hid it. The list's box is now drawn only from its middle down, where the top half's box ends further down, so the halves still meet. */
 #channel-list-drop { background: transparent; border-color: transparent; }
@@ -459,9 +456,8 @@
 #member-app-tag svg, #dm-official svg { color: var(--midnight-text-0); }
 
 /* New-messages bar: floating as in Midnight. Discord pins it to the top edge of the chat with only its bottom corners rounded, which pokes out of the chat panel's rounded top; here it sits 8px down with all four corners rounded. Midnight colors it accent-3, and the Mark As Read button darkens to accent-4 under the pointer. */
-/* The banner over the server a newcomer must finish joining ("You must complete a few more steps…"): a panel with the 12px gap under it, its left edge in line with the channel list's (which stands that far into its slot). Since 2.0.101652 its only ID is `el`, in a slot of fixed height that ignores its margins, so it is stretched inside the slot, and the gap is on the box that stacks the slot over the page, which starts 1px down itself. */
+/* The banner over the server a newcomer must finish joining ("You must complete a few more steps…"): a panel, its left edge in line with the channel list's (which stands that far into its slot). Since 2.0.101652 its only ID is `el`, in a slot of fixed height that ignores its margins, so it is stretched inside the slot. No gap under it: one on the box that stacks the slot over the page stays when there is no banner. */
 #app-body > * > #el { border: 1px solid var(--midnight-border); border-radius: 16px; position: absolute; inset: 0 0 0 5.5px; width: auto; height: auto; }
-#app-body > node { row-gap: 11px; }
 
 #new-messages-bar-controls { top: 8px; }
 #new-messages-bar-controls::box { background: var(--midnight-accent-3); border-radius: 8px; }
