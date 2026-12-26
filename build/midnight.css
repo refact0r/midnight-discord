@@ -2059,6 +2059,12 @@ body:has(.tabBar_lg7KTV) {
             transform 0.2s ease-in-out,
             opacity 0.2s ease-in-out;
     }
+    /* Over modals discord shows the window controls again in a system bar; with tabs, keep them in the top bar there too */
+    body:has(.tabBar_lg7KTV) .systemBar_3zSH5d .trailing_3zSH5d {
+        position: static;
+        height: auto;
+        padding-right: 0;
+    }
     .popout_9Aa-7R .trailing_3zSH5d {
         z-index: 1100;
     }
