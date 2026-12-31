@@ -54,7 +54,7 @@ body {
 
     /* background image options */
     --background-image: on; /* off: no background image, on: enable background image (must set url variable below) */
-    --background-image-url: linear-gradient(140deg, #24272c, #242a31 55%, #22323a); /* url of the background image */
+    --background-image-url: linear-gradient(140deg, #171a1e, #171d23 55%, #152a32); /* url of the background image */
 
     /* transparency/blur options */
     /* NOTE: TO USE TRANSPARENCY/BLUR, YOU MUST HAVE TRANSPARENT BG COLORS. FOR EXAMPLE: --bg-4: hsla(220, 15%, 10%, 0.7); */
@@ -62,7 +62,7 @@ body {
     --remove-bg-layer: off; /* off: no changes, on: remove the base --bg-3 layer for use with window transparency (WILL OVERRIDE BACKGROUND IMAGE) */
     --panel-blur: on; /* off: no changes, on: blur the background of panels */
     --blur-amount: 12px; /* amount of blur */
-    --bg-floating: hsla(212, 12%, 16%, 0.97); /* set this to a more opaque color if floating panels look too transparent. only applies if panel blur is on  */
+    --bg-floating: hsla(210, 16%, 13%, 0.97); /* set this to a more opaque color if floating panels look too transparent. only applies if panel blur is on  */
 
     /* chatbar options */
     --custom-chatbar: separated; /* off: default chatbar, separated: chatbar separated from chat */
@@ -85,8 +85,8 @@ body {
     --text-5: hsl(212, 8%, 54%); /* muted channels/chats and timestamps */
 
     /* background and dark colors */
-    --bg-1: hsla(212, 10%, 32%, 0.6); /* dark buttons when clicked */
-    --bg-2: hsla(212, 10%, 26%, 0.55); /* dark buttons */
+    --bg-1: hsla(210, 13%, 27%, 0.6); /* dark buttons when clicked */
+    --bg-2: hsla(210, 13%, 21%, 0.55); /* dark buttons */
     --bg-3: hsla(212, 12%, 15%, 0.3); /* spacing, secondary elements */
     --bg-4: hsla(212, 14%, 9%, 0.3); /* main background color */
     --hover: hsla(212, 20%, 75%, 0.06); /* channels and buttons when hovered */
@@ -95,11 +95,11 @@ body {
     --message-hover: hsla(220, 0%, 0%, 0.1); /* messages when hovered */
 
     /* accent colors */
-    --accent-1: oklch(75% 0.045 225); /* links and other accent text */
-    --accent-2: oklch(70% 0.045 225); /* small accent elements */
-    --accent-3: oklch(65% 0.045 225); /* accent buttons */
-    --accent-4: oklch(60% 0.045 225); /* accent buttons when hovered */
-    --accent-5: oklch(55% 0.045 225); /* accent buttons when clicked */
+    --accent-1: oklch(75% 0.075 228); /* links and other accent text */
+    --accent-2: oklch(70% 0.075 228); /* small accent elements */
+    --accent-3: oklch(65% 0.075 228); /* accent buttons */
+    --accent-4: oklch(60% 0.075 228); /* accent buttons when hovered */
+    --accent-5: oklch(55% 0.075 228); /* accent buttons when clicked */
     --accent-new: var(--accent-2); /* stuff that's normally red like mute/deafen buttons */
     --mention: linear-gradient(to right, color-mix(in hsl, var(--accent-2), transparent 90%) 40%, transparent); /* background of messages that mention you */
     --mention-hover: linear-gradient(to right, color-mix(in hsl, var(--accent-2), transparent 95%) 40%, transparent); /* background of messages that mention you when hovered */
